@@ -1,0 +1,61 @@
+# Comprueba que los ejercicios están bien planteados:
+#   - con la solución de referencia, todas sus comprobaciones pasan;
+#   - con el fichero de partida, sin resolver, fallan.
+# Así sabemos que cada test de ejercicio de verdad distingue "resuelto" de
+# "sin resolver".
+
+import pytest
+
+from exercises._soluciones import (
+    cap00_cambialo_multiplicar as solution_multiply,
+    cap00_rompelo_trampas as solution_traps,
+    cap01_cambialo_kill as solution_kill,
+    cap01_rompelo_contexto as solution_context,
+    cap02_cambialo_prioridades as solution_priority,
+    cap02_rompelo_pila as solution_stack,
+)
+from exercises.cap00_cambialo_multiplicar import checks as multiply_checks, programa as starter_multiply
+from exercises.cap00_rompelo_trampas import checks as traps_checks, programas as starter_traps
+from exercises.cap01_cambialo_kill import checks as kill_checks, kill as starter_kill
+from exercises.cap01_rompelo_contexto import checks as context_checks, respuestas as starter_context_answers
+from exercises.cap01_rompelo_contexto import roto as starter_context
+from exercises.cap02_cambialo_prioridades import checks as priority_checks
+from exercises.cap02_cambialo_prioridades import priority_scheduler as starter_priority
+from exercises.cap02_rompelo_pila import checks as stack_checks, respuestas as starter_stack_answers
+from exercises.cap02_rompelo_pila import stack_scheduler as starter_stack
+
+# (nombre, comprobación, argumentos con la solución, argumentos con el inicio)
+EXERCISE_CHECKS = [
+    ("multiplicar", multiply_checks.check_multiplication, (solution_multiply,), (starter_multiply,)),
+    ("trampa_syscall", traps_checks.check_system_call, (solution_traps,), (starter_traps,)),
+    ("trampa_basura", traps_checks.check_garbage, (solution_traps,), (starter_traps,)),
+    ("trampa_pagina", traps_checks.check_page_fault, (solution_traps,), (starter_traps,)),
+    ("kill_antes", kill_checks.check_kill_before_running, (solution_kill,), (starter_kill,)),
+    ("kill_en_cola", kill_checks.check_kill_while_waiting_in_queue, (solution_kill,), (starter_kill,)),
+    ("kill_inexistente", kill_checks.check_cannot_kill_what_does_not_exist, (solution_kill,), (starter_kill,)),
+    ("kill_ejecutando", kill_checks.check_does_not_kill_the_running_process, (solution_kill,), (starter_kill,)),
+    ("contexto_roto", context_checks.check_kernel_is_broken_as_asked, (solution_context,), (starter_context,)),
+    ("contexto_respuesta", context_checks.check_answer_matches_observation,
+     (solution_context, solution_context), (starter_context, starter_context_answers)),
+    ("prioridad_orden", priority_checks.check_highest_priority_first, (solution_priority,), (starter_priority,)),
+    ("prioridad_empates", priority_checks.check_ties_are_round_robin, (solution_priority,), (starter_priority,)),
+    ("prioridad_kernel", priority_checks.check_inside_the_kernel, (solution_priority,), (starter_priority,)),
+    ("prioridad_comparte", priority_checks.check_equal_priorities_still_share_the_cpu,
+     (solution_priority,), (starter_priority,)),
+    ("pila", stack_checks.check_is_a_stack, (solution_stack,), (starter_stack,)),
+    ("pila_prediccion", stack_checks.check_prediction,
+     (solution_stack, solution_stack), (starter_stack, starter_stack_answers)),
+    ("pila_hambre", stack_checks.check_starvation, (solution_stack,), (starter_stack,)),
+]
+
+@pytest.mark.parametrize("name, check, solution_args, _starter_args", EXERCISE_CHECKS,
+                         ids=[entry[0] for entry in EXERCISE_CHECKS])
+def test_reference_solution_passes(name, check, solution_args, _starter_args):
+    check(*solution_args)
+
+
+@pytest.mark.parametrize("name, check, _solution_args, starter_args", EXERCISE_CHECKS,
+                         ids=[entry[0] for entry in EXERCISE_CHECKS])
+def test_starter_file_fails(name, check, _solution_args, starter_args):
+    with pytest.raises((AssertionError, NotImplementedError)):
+        check(*starter_args)
