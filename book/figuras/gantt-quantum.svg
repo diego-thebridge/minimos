@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 366" font-family="Helvetica, Arial, sans-serif">
+<rect width="700" height="366" fill="#ffffff"/>
+<text x="70" y="26" font-size="13" font-weight="bold" fill="#111827">quantum 1000: el reloj nunca interrumpe (primero en llegar)</text>
+<text x="62" y="50" font-size="12" text-anchor="end" fill="#374151">largo</text>
+<rect x="70" y="38" width="590.4" height="16" fill="#f3f4f6"/>
+<text x="395.6" y="50" font-size="10" fill="#6b7280">67</text>
+<text x="62" y="70" font-size="12" text-anchor="end" fill="#374151">corto</text>
+<rect x="70" y="58" width="590.4" height="16" fill="#f3f4f6"/>
+<text x="486.8" y="70" font-size="10" fill="#6b7280">86</text>
+<text x="62" y="90" font-size="12" text-anchor="end" fill="#374151">medio</text>
+<rect x="70" y="78" width="590.4" height="16" fill="#f3f4f6"/>
+<text x="664.4" y="90" font-size="10" fill="#6b7280">123</text>
+<rect x="70.0" y="38" width="321.6" height="16" fill="#3b82f6"/>
+<rect x="391.6" y="58" width="91.2" height="16" fill="#db2777"/>
+<rect x="482.8" y="78" width="177.6" height="16" fill="#059669"/>
+<text x="70" y="138" font-size="13" font-weight="bold" fill="#111827">quantum 8: round-robin</text>
+<text x="62" y="162" font-size="12" text-anchor="end" fill="#374151">largo</text>
+<rect x="70" y="150" width="590.4" height="16" fill="#f3f4f6"/>
+<text x="664.4" y="162" font-size="10" fill="#6b7280">123</text>
+<text x="62" y="182" font-size="12" text-anchor="end" fill="#374151">corto</text>
+<rect x="70" y="170" width="590.4" height="16" fill="#f3f4f6"/>
+<text x="357.2" y="182" font-size="10" fill="#6b7280">59</text>
+<text x="62" y="202" font-size="12" text-anchor="end" fill="#374151">medio</text>
+<rect x="70" y="190" width="590.4" height="16" fill="#f3f4f6"/>
+<text x="534.8" y="202" font-size="10" fill="#6b7280">96</text>
+<rect x="70.0" y="150" width="38.4" height="16" fill="#3b82f6"/>
+<rect x="108.4" y="170" width="38.4" height="16" fill="#db2777"/>
+<rect x="146.8" y="190" width="38.4" height="16" fill="#059669"/>
+<rect x="185.2" y="150" width="38.4" height="16" fill="#3b82f6"/>
+<rect x="223.6" y="170" width="38.4" height="16" fill="#db2777"/>
+<rect x="262.0" y="190" width="38.4" height="16" fill="#059669"/>
+<rect x="300.4" y="150" width="38.4" height="16" fill="#3b82f6"/>
+<rect x="338.8" y="170" width="14.4" height="16" fill="#db2777"/>
+<rect x="353.2" y="190" width="24.0" height="16" fill="#059669"/>
+<rect x="377.2" y="150" width="38.4" height="16" fill="#3b82f6"/>
+<rect x="415.6" y="190" width="38.4" height="16" fill="#059669"/>
+<rect x="454.0" y="150" width="38.4" height="16" fill="#3b82f6"/>
+<rect x="492.4" y="190" width="38.4" height="16" fill="#059669"/>
+<rect x="530.8" y="150" width="38.4" height="16" fill="#3b82f6"/>
+<rect x="569.2" y="150" width="38.4" height="16" fill="#3b82f6"/>
+<rect x="607.6" y="150" width="38.4" height="16" fill="#3b82f6"/>
+<rect x="646.0" y="150" width="14.4" height="16" fill="#3b82f6"/>
+<text x="70" y="250" font-size="13" font-weight="bold" fill="#111827">quantum 3: round-robin con turnos muy cortos</text>
+<text x="62" y="274" font-size="12" text-anchor="end" fill="#374151">largo</text>
+<rect x="70" y="262" width="590.4" height="16" fill="#f3f4f6"/>
+<text x="664.4" y="274" font-size="10" fill="#6b7280">123</text>
+<text x="62" y="294" font-size="12" text-anchor="end" fill="#374151">corto</text>
+<rect x="70" y="282" width="590.4" height="16" fill="#f3f4f6"/>
+<text x="352.4" y="294" font-size="10" fill="#6b7280">58</text>
+<text x="62" y="314" font-size="12" text-anchor="end" fill="#374151">medio</text>
+<rect x="70" y="302" width="590.4" height="16" fill="#f3f4f6"/>
+<text x="530.0" y="314" font-size="10" fill="#6b7280">95</text>
+<rect x="70.0" y="262" width="14.4" height="16" fill="#3b82f6"/>
+<rect x="84.4" y="282" width="14.4" height="16" fill="#db2777"/>
+<rect x="98.8" y="302" width="14.4" height="16" fill="#059669"/>
+<rect x="113.2" y="262" width="14.4" height="16" fill="#3b82f6"/>
+<rect x="127.6" y="282" width="14.4" height="16" fill="#db2777"/>
+<rect x="142.0" y="302" width="14.4" height="16" fill="#059669"/>
+<rect x="156.4" y="262" width="14.4" height="16" fill="#3b82f6"/>
+<rect x="170.8" y="282" width="14.4" height="16" fill="#db2777"/>
+<rect x="185.2" y="302" width="14.4" height="16" fill="#059669"/>
+<rect x="199.6" y="262" width="14.4" height="16" fill="#3b82f6"/>
+<rect x="214.0" y="282" width="14.4" height="16" fill="#db2777"/>
+<rect x="228.4" y="302" width="14.4" height="16" fill="#059669"/>
+<rect x="242.8" y="262" width="14.4" height="16" fill="#3b82f6"/>
+<rect x="257.2" y="282" width="14.4" height="16" fill="#db2777"/>
+<rect x="271.6" y="302" width="14.4" height="16" fill="#059669"/>
+<rect x="286.0" y="262" width="14.4" height="16" fill="#3b82f6"/>
+<rect x="300.4" y="282" width="14.4" height="16" fill="#db2777"/>
+<rect x="314.8" y="302" width="14.4" height="16" fill="#059669"/>
+<rect x="329.2" y="262" width="14.4" height="16" fill="#3b82f6"/>
+<rect x="343.6" y="282" width="4.8" height="16" fill="#db2777"/>
+<rect x="348.4" y="302" width="9.6" height="16" fill="#059669"/>
+<rect x="358.0" y="262" width="14.4" height="16" fill="#3b82f6"/>
+<rect x="372.4" y="302" width="14.4" height="16" fill="#059669"/>
+<rect x="386.8" y="262" width="14.4" height="16" fill="#3b82f6"/>
+<rect x="401.2" y="302" width="14.4" height="16" fill="#059669"/>
+<rect x="415.6" y="262" width="14.4" height="16" fill="#3b82f6"/>
+<rect x="430.0" y="302" width="14.4" height="16" fill="#059669"/>
+<rect x="444.4" y="262" width="14.4" height="16" fill="#3b82f6"/>
+<rect x="458.8" y="302" width="14.4" height="16" fill="#059669"/>
+<rect x="473.2" y="262" width="14.4" height="16" fill="#3b82f6"/>
+<rect x="487.6" y="302" width="14.4" height="16" fill="#059669"/>
+<rect x="502.0" y="262" width="14.4" height="16" fill="#3b82f6"/>
+<rect x="516.4" y="302" width="9.6" height="16" fill="#059669"/>
+<rect x="526.0" y="262" width="4.8" height="16" fill="#3b82f6"/>
+<rect x="530.8" y="262" width="14.4" height="16" fill="#3b82f6"/>
+<rect x="545.2" y="262" width="14.4" height="16" fill="#3b82f6"/>
+<rect x="559.6" y="262" width="14.4" height="16" fill="#3b82f6"/>
+<rect x="574.0" y="262" width="14.4" height="16" fill="#3b82f6"/>
+<rect x="588.4" y="262" width="14.4" height="16" fill="#3b82f6"/>
+<rect x="602.8" y="262" width="14.4" height="16" fill="#3b82f6"/>
+<rect x="617.2" y="262" width="14.4" height="16" fill="#3b82f6"/>
+<rect x="631.6" y="262" width="14.4" height="16" fill="#3b82f6"/>
+<rect x="646.0" y="262" width="14.4" height="16" fill="#3b82f6"/>
+<line x1="70" y1="344" x2="660.4" y2="344" stroke="#9ca3af"/><text x="70" y="359" font-size="11" fill="#6b7280">0</text><text x="660.4" y="359" font-size="11" text-anchor="end" fill="#6b7280">123 instrucciones · el número tras cada barra es cuándo terminó</text>
+</svg>

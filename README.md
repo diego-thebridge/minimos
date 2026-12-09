@@ -23,7 +23,7 @@ python -m pytest              # tests del proyecto
 
 | # | Capítulo | Estado |
 |---|----------|--------|
-| 0 | [La máquina: CPU, memoria, reloj y modo usuario/kernel](book/00-la-maquina.md) | Escrito |
+| 0 | [Qué es un sistema operativo (y la máquina sobre la que corre)](book/00-la-maquina.md) | Escrito |
 | 1 | [Procesos y cambio de contexto](book/01-procesos.md) | Escrito |
 | 2 | [Planificación](book/02-planificacion.md) | Escrito |
 | 3 | Llamadas al sistema | Pendiente |
@@ -32,6 +32,7 @@ python -m pytest              # tests del proyecto
 | 6 | Concurrencia: locks y condiciones de carrera | Pendiente |
 | 7 | Sistema de ficheros | Pendiente |
 | 8 | La shell: todo junto | Pendiente |
+| A | [Apéndice: las instrucciones de la máquina](book/apendice-a-instrucciones.md) | Escrito |
 
 Cada capítulo tiene ejercicios en [`exercises/`](exercises/README.md).
 

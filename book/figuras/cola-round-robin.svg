@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 220" font-family="Helvetica, Arial, sans-serif">
+  <rect width="700" height="220" fill="#ffffff"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+  <text x="240" y="40" font-size="14" text-anchor="middle" font-weight="bold" fill="#1e3a8a">cola de listos</text>
+  <g font-size="14" text-anchor="middle">
+    <rect x="120" y="56" width="100" height="46" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/><text x="170" y="84" fill="#1e3a8a">medio</text>
+    <rect x="230" y="56" width="100" height="46" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/><text x="280" y="84" fill="#1e3a8a">corto</text>
+  </g>
+  <text x="116" y="122" font-size="11" fill="#6b7280">final</text>
+  <text x="330" y="122" font-size="11" fill="#6b7280" text-anchor="end">principio</text>
+  <line x1="334" y1="79" x2="446" y2="79" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="390" y="70" font-size="12" text-anchor="middle" fill="#374151">sale el primero</text>
+  <rect x="450" y="40" width="200" height="80" rx="12" fill="#f3f4f6" stroke="#374151" stroke-width="2"/>
+  <text x="550" y="68" font-size="16" text-anchor="middle" font-weight="bold" fill="#111827">CPU</text>
+  <rect x="500" y="80" width="100" height="30" rx="6" fill="#3b82f6"/><text x="550" y="100" font-size="14" text-anchor="middle" fill="#ffffff">largo</text>
+  <path d="M550,124 C550,190 70,190 70,106 L 70,82 L 114,82" fill="none" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="310" y="206" font-size="12" text-anchor="middle" fill="#b45309">el reloj interrumpe: se le acaba el quantum y vuelve al final de la cola</text>
+</svg>

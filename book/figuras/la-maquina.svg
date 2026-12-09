@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 360" font-family="Helvetica, Arial, sans-serif">
+  <rect width="700" height="360" fill="#ffffff"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+
+  <!-- CPU -->
+  <rect x="20" y="70" width="230" height="210" rx="12" fill="#f3f4f6" stroke="#374151" stroke-width="2"/>
+  <text x="135" y="98" font-size="18" text-anchor="middle" font-weight="bold" fill="#111827">CPU</text>
+  <g font-family="Menlo, Consolas, monospace" font-size="14" fill="#111827">
+    <rect x="40" y="112" width="90" height="30" rx="5" fill="#ffffff" stroke="#9ca3af"/><text x="52" y="132">r0   0</text>
+    <rect x="140" y="112" width="90" height="30" rx="5" fill="#ffffff" stroke="#9ca3af"/><text x="152" y="132">r1   5</text>
+    <rect x="40" y="148" width="90" height="30" rx="5" fill="#ffffff" stroke="#9ca3af"/><text x="52" y="168">r2  15</text>
+    <rect x="140" y="148" width="90" height="30" rx="5" fill="#ffffff" stroke="#9ca3af"/><text x="152" y="168">r3   0</text>
+    <rect x="40" y="190" width="90" height="30" rx="5" fill="#ffffff" stroke="#9ca3af"/><text x="52" y="210">pc   8</text>
+  </g>
+  <text x="138" y="202" font-size="11" fill="#6b7280">← dónde está la</text><text x="150" y="216" font-size="11" fill="#6b7280">siguiente instrucción</text>
+  <rect x="40" y="230" width="94" height="32" rx="5" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+  <text x="87" y="251" font-size="13" text-anchor="middle" fill="#1e3a8a">usuario</text>
+  <rect x="136" y="230" width="94" height="32" rx="5" fill="#ffffff" stroke="#d1d5db"/>
+  <text x="183" y="251" font-size="13" text-anchor="middle" fill="#9ca3af">kernel</text>
+  <text x="135" y="276" font-size="11" text-anchor="middle" fill="#6b7280">bit de modo</text>
+
+  <!-- Reloj -->
+  <rect x="60" y="8" width="150" height="40" rx="20" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+  <text x="135" y="33" font-size="14" text-anchor="middle" fill="#78350f">Reloj</text>
+  <line x1="135" y1="50" x2="135" y2="68" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="145" y="63" font-size="11" fill="#b45309">interrupción cada N instrucciones</text>
+
+  <!-- MMU -->
+  <line x1="252" y1="175" x2="300" y2="175" stroke="#475569" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+  <rect x="302" y="135" width="120" height="80" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="362" y="168" font-size="17" text-anchor="middle" font-weight="bold" fill="#4c1d95">MMU</text>
+  <text x="362" y="190" font-size="11" text-anchor="middle" fill="#4c1d95">virtual → física</text>
+  <text x="276" y="166" font-size="11" text-anchor="middle" fill="#475569">dir. virtual</text>
+  <line x1="424" y1="175" x2="472" y2="175" stroke="#475569" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text x="448" y="166" font-size="11" text-anchor="middle" fill="#475569">física</text>
+
+  <!-- RAM -->
+  <text x="580" y="58" font-size="18" text-anchor="middle" font-weight="bold" fill="#111827">RAM</text>
+  <g font-family="Menlo, Consolas, monospace" font-size="12">
+    <rect x="476" y="70" width="208" height="210" rx="8" fill="#ffffff" stroke="#374151" stroke-width="2"/>
+    <g fill="#111827">
+      <text x="486" y="92" fill="#6b7280">0</text><rect x="520" y="78" width="154" height="22" fill="#dbeafe"/><text x="528" y="94">LOADI r1, 5</text>
+      <text x="486" y="116" fill="#6b7280">4</text><rect x="520" y="102" width="154" height="22" fill="#dbeafe"/><text x="528" y="118">LOADI r2, 0</text>
+      <text x="486" y="140" fill="#6b7280">8</text><rect x="520" y="126" width="154" height="22" fill="#bfdbfe" stroke="#3b82f6"/><text x="528" y="142">ADD r2, r1</text>
+      <text x="486" y="164" fill="#6b7280">12</text><rect x="520" y="150" width="154" height="22" fill="#dbeafe"/><text x="528" y="166">ADDI r1, -1</text>
+      <text x="486" y="188" fill="#6b7280">…</text>
+      <text x="486" y="236" fill="#6b7280">128</text><rect x="520" y="222" width="154" height="22" fill="#dcfce7"/><text x="528" y="238">15  (un dato)</text>
+      <text x="486" y="268" fill="#6b7280">…</text>
+    </g>
+  </g>
+  <text x="580" y="298" font-size="11" text-anchor="middle" fill="#6b7280">código y datos, todo son bytes</text>
+
+  <!-- Disco -->
+  <rect x="300" y="290" width="150" height="54" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="375" y="315" font-size="15" text-anchor="middle" fill="#064e3b">Disco</text>
+  <text x="375" y="333" font-size="11" text-anchor="middle" fill="#064e3b">bloques de 256 bytes</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 250" font-family="Helvetica, Arial, sans-serif">
+  <rect width="700" height="250" fill="#ffffff"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+  <text x="16" y="62" font-size="14" font-weight="bold" fill="#1e3a8a">modo usuario</text>
+  <text x="16" y="172" font-size="14" font-weight="bold" fill="#78350f">modo kernel</text>
+  <line x1="120" y1="57" x2="690" y2="57" stroke="#e5e7eb" stroke-width="1"/>
+  <line x1="120" y1="167" x2="690" y2="167" stroke="#e5e7eb" stroke-width="1"/>
+  <!-- programa -->
+  <rect x="120" y="40" width="200" height="34" rx="6" fill="#3b82f6"/>
+  <text x="220" y="62" font-size="13" text-anchor="middle" fill="#ffffff">el programa trabaja</text>
+  <!-- trampa -->
+  <line x1="320" y1="76" x2="350" y2="148" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="300" y="104" font-size="13" fill="#b91c1c" font-weight="bold" text-anchor="end">¡trampa!</text>
+  <text x="300" y="122" font-size="11" fill="#475569" text-anchor="end">reloj · SYSCALL · error</text>
+  <!-- kernel -->
+  <rect x="352" y="150" width="170" height="34" rx="6" fill="#f59e0b"/>
+  <text x="437" y="172" font-size="13" text-anchor="middle" fill="#ffffff">el kernel decide</text>
+  <!-- vuelta -->
+  <line x1="522" y1="148" x2="552" y2="76" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="558" y="122" font-size="11" fill="#475569">return_to_user()</text>
+  <rect x="554" y="40" width="136" height="34" rx="6" fill="#3b82f6"/>
+  <text x="622" y="62" font-size="13" text-anchor="middle" fill="#ffffff">sigue un programa</text>
+  <!-- tiempo -->
+  <line x1="120" y1="222" x2="680" y2="222" stroke="#9ca3af" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="684" y="240" font-size="12" fill="#6b7280" text-anchor="end">tiempo</text>
+</svg>

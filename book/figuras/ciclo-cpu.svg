@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" font-family="Helvetica, Arial, sans-serif">
+  <rect width="640" height="200" fill="#ffffff"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+  <g text-anchor="middle">
+    <rect x="20" y="40" width="170" height="74" rx="37" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+    <text x="105" y="72" font-size="16" font-weight="bold" fill="#1e3a8a">1 · Leer</text>
+    <text x="105" y="94" font-size="12" fill="#1e3a8a">4 bytes desde el pc</text>
+    <rect x="235" y="40" width="170" height="74" rx="37" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+    <text x="320" y="72" font-size="16" font-weight="bold" fill="#1e3a8a">2 · Entender</text>
+    <text x="320" y="94" font-size="12" fill="#1e3a8a">¿qué instrucción es?</text>
+    <rect x="450" y="40" width="170" height="74" rx="37" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+    <text x="535" y="72" font-size="16" font-weight="bold" fill="#1e3a8a">3 · Hacer</text>
+    <text x="535" y="94" font-size="12" fill="#1e3a8a">y avanzar el pc</text>
+  </g>
+  <line x1="192" y1="77" x2="231" y2="77" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="407" y1="77" x2="446" y2="77" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M535,116 C535,175 105,175 105,120" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="320" y="188" font-size="12" text-anchor="middle" fill="#6b7280">y vuelta a empezar, para siempre</text>
+</svg>

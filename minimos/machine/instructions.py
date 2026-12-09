@@ -1,4 +1,4 @@
-# Capítulo 0 del libro: book/00-la-maquina.md (sección "El juego de instrucciones").
+# Apéndice A del libro: book/apendice-a-instrucciones.md (sección "El juego de instrucciones").
 #
 # El juego de instrucciones de nuestra CPU: qué órdenes entiende y cómo se
 # guardan en memoria como bytes.

@@ -42,4 +42,4 @@ def test_kernel_never_touches_private_attributes(path):
 @pytest.mark.parametrize("path", ALL_MODULES, ids=lambda path: str(path.relative_to(PACKAGE_ROOT)))
 def test_every_module_starts_by_naming_its_chapter(path):
     first_line = path.read_text(encoding="utf-8").splitlines()[0]
-    assert first_line.startswith("# Cap") or first_line.startswith("# Punto de entrada"), path
+    assert first_line.startswith("# Cap") or first_line.startswith("# Apéndice") or first_line.startswith("# Punto de entrada"), path

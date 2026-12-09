@@ -10,7 +10,7 @@ import argparse
 from minimos.demos import chapter_00_machine, chapter_01_processes, chapter_02_scheduling
 
 CHAPTERS = {
-    0: ("La máquina: CPU, memoria, reloj y modo usuario/kernel", chapter_00_machine.run_demo),
+    0: ("Qué es un sistema operativo: la máquina desnuda", chapter_00_machine.run_demo),
     1: ("Procesos y cambio de contexto", chapter_01_processes.run_demo),
     2: ("Planificación round-robin", chapter_02_scheduling.run_demo),
 }

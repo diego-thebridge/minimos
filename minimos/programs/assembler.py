@@ -1,4 +1,4 @@
-# Capítulo 0 del libro: book/00-la-maquina.md (sección "Escribir programas").
+# Apéndice A del libro: book/apendice-a-instrucciones.md (sección "Escribir programas").
 #
 # El ensamblador traduce un programa escrito como texto a los bytes que
 # entiende la CPU. Ejemplo de programa:
