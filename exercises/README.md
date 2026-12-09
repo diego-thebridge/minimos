@@ -33,6 +33,8 @@ pytest exercises/cap02_cambialo_prioridades
 | 6 | [Un cerrojo sin SWAP](cap06_rompelo_cerrojo/enunciado.md) | Rómpelo |
 | 7 | [Borrar ficheros](cap07_cambialo_borrar/enunciado.md) | Cámbialo |
 | 7 | [Olvidarse de apuntar el bloque](cap07_rompelo_mapa/enunciado.md) | Rómpelo |
+| 8 | [La orden interna exit](cap08_cambialo_exit/enunciado.md) | Cámbialo |
+| 8 | [Una shell que no espera](cap08_rompelo_wait/enunciado.md) | Rómpelo |
 
 Las soluciones están en [`_soluciones/`](_soluciones/). Inténtalo antes de
 mirarlas.

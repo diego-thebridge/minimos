@@ -23,6 +23,8 @@ from exercises._soluciones import (
     cap06_rompelo_cerrojo as solution_lock,
     cap07_cambialo_borrar as solution_unlink,
     cap07_rompelo_mapa as solution_bitmap,
+    cap08_cambialo_exit as solution_exit,
+    cap08_rompelo_wait as solution_nowait,
 )
 from exercises.cap00_cambialo_multiplicar import checks as multiply_checks, programa as starter_multiply
 from exercises.cap00_rompelo_trampas import checks as traps_checks, programas as starter_traps
@@ -48,6 +50,9 @@ from exercises.cap06_rompelo_cerrojo import roto as starter_lock
 from exercises.cap07_cambialo_borrar import borrar as starter_unlink, checks as unlink_checks
 from exercises.cap07_rompelo_mapa import checks as bitmap_checks, respuestas as starter_bitmap_answers
 from exercises.cap07_rompelo_mapa import roto as starter_bitmap
+from exercises.cap08_cambialo_exit import checks as exit_checks, orden_exit as starter_exit
+from exercises.cap08_rompelo_wait import checks as nowait_checks, respuestas as starter_nowait_answers
+from exercises.cap08_rompelo_wait import roto as starter_nowait
 
 # (nombre, comprobación, argumentos con la solución, argumentos con el inicio)
 EXERCISE_CHECKS = [
@@ -99,6 +104,10 @@ EXERCISE_CHECKS = [
     ("mapa_roto", bitmap_checks.check_is_broken, (solution_bitmap,), (starter_bitmap,)),
     ("mapa_respuesta", bitmap_checks.check_answer,
      (solution_bitmap, solution_bitmap), (starter_bitmap, starter_bitmap_answers)),
+    ("exit_termina", exit_checks.check_exit_ends_the_shell, (solution_exit,), (starter_exit,)),
+    ("espera_rota", nowait_checks.check_is_broken, (solution_nowait,), (starter_nowait,)),
+    ("espera_respuesta", nowait_checks.check_answer,
+     (solution_nowait, solution_nowait), (starter_nowait, starter_nowait_answers)),
 ]
 
 @pytest.mark.parametrize("name, check, solution_args, _starter_args", EXERCISE_CHECKS,

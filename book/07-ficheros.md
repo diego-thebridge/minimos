@@ -152,7 +152,7 @@ que lleva la cuenta de aciertos y fallos.
 fichero abierto, `ConsoleFile` e `InodeFile`, con los mismos métodos `read` y
 `write`. Las llamadas no necesitan saber qué hay detrás. También tiene las
 funciones que manejan la tabla: `install` (pone un fichero abierto en la
-**casilla libre más baja**: el capítulo 8 aprovechará ese detalle),
+**casilla libre más baja**, como manda Unix: el capítulo 8 cuenta para qué sirve),
 `close`, `close_all` (al terminar un proceso) y `share_all` (en `fork`).
 
 Cada fichero abierto cuenta cuántas casillas lo usan (`references`), porque
