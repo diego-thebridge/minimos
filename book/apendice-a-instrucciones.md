@@ -85,12 +85,17 @@ etiquetas que aparecen más abajo.
 ## Las llamadas al sistema disponibles
 
 Un programa pide algo al kernel poniendo en `r0` el número de la llamada, en
-`r1` el argumento, y ejecutando `SYSCALL`. Por ahora hay dos
-([`minimos/kernel/syscalls.py`](../minimos/kernel/syscalls.py)):
+`r1`, `r2` y `r3` los argumentos, y ejecutando `SYSCALL`. El resultado vuelve
+en `r0`; 65535 (−1 en 16 bits) significa error. La tabla está en
+[`minimos/kernel/syscalls.py`](../minimos/kernel/syscalls.py):
 
-| `r0` | Llamada | `r1` |
-|------|---------|------|
-| 0 | `exit`: termina el proceso | código de salida |
-| 1 | imprimir un número | el número |
-
-El capítulo 3 añadirá más.
+| `r0` | Llamada | Argumentos | Devuelve | Capítulo |
+|------|---------|------------|----------|----------|
+| 0 | `exit` | `r1`: código de salida | no vuelve | 1 |
+| 1 | `print_number` | `r1`: el número | 0 | 1 |
+| 2 | `getpid` | — | el pid | 3 |
+| 3 | `fork` | — | pid del hijo al padre, 0 al hijo | 3 |
+| 4 | `wait` | — | pid del hijo en `r0`, su código en `r1` | 3 |
+| 5 | `exec` | `r1`: dirección del texto "programa argumentos", acabado en 0 | no vuelve si va bien | 3 |
+| 6 | `write` | `r1`: descriptor, `r2`: dirección, `r3`: longitud | bytes escritos | 3 |
+| 7 | `sbrk` | `r1`: cuántos bytes más | dónde empieza el trozo nuevo | 4 |

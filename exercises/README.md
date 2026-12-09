@@ -25,6 +25,8 @@ pytest exercises/cap02_cambialo_prioridades
 | 2 | [Una pila en vez de una cola](cap02_rompelo_pila/enunciado.md) | Rómpelo |
 | 3 | [Una llamada al sistema nueva](cap03_cambialo_getppid/enunciado.md) | Cámbialo |
 | 3 | [Un fork que no distingue](cap03_rompelo_fork/enunciado.md) | Rómpelo |
+| 4 | [Que sbrk también sepa encoger](cap04_cambialo_encoger/enunciado.md) | Cámbialo |
+| 4 | [Un fork que comparte en vez de copiar](cap04_rompelo_compartir/enunciado.md) | Rómpelo |
 
 Las soluciones están en [`_soluciones/`](_soluciones/). Inténtalo antes de
 mirarlas.

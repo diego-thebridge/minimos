@@ -45,6 +45,8 @@ class Process:
     # Si está dormido, el "canal" por el que espera: cualquier valor que
     # identifique el suceso, como ("wait", pid_del_padre).
     sleep_channel: object = None
+    # Fin de la memoria de datos del proceso: sbrk la mueve (capítulo 4).
+    break_address: int = 0x8100
 
 
 class ProcessTable:

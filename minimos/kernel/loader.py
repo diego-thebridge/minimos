@@ -16,10 +16,16 @@
 #             0x8000-0x807F  texto de los argumentos que le pasa exec
 #             0x8080-0x80FF  variables del programa
 #   0x8100  más datos, si el programa los pide con sbrk (capítulo 4)
+#
+# Desde el capítulo 4, las páginas de código son de SOLO LECTURA: un programa
+# que intenta escribir en su propio código provoca un fallo de página.
+
+from minimos.machine import PageTableEntry
 
 DATA_START = 0x8000
 ARGUMENTS_ADDRESS = DATA_START
 VARIABLES_ADDRESS = 0x8080
+HEAP_START = 0x8100  # Donde empieza lo que se pide con sbrk.
 MAX_ARGUMENT_LENGTH = VARIABLES_ADDRESS - ARGUMENTS_ADDRESS - 1  # deja sitio al byte 0
 
 
@@ -42,7 +48,8 @@ def load_program(machine, frame_allocator, program_bytes):
     try:
         for virtual_page in list(range(code_pages)) + [data_page]:
             frame_number = frame_allocator.allocate_frame()
-            page_table[virtual_page] = frame_number
+            is_data_page = virtual_page == data_page
+            page_table[virtual_page] = PageTableEntry(frame_number, writable=is_data_page)
             frames.append(frame_number)
             # Copiamos el trozo del programa que cae en esta página (en la
             # página de datos no cae nada: se queda a ceros).

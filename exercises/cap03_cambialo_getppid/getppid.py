@@ -1,7 +1,7 @@
 # Capítulo 3 · Ejercicio "cámbialo": una llamada al sistema nueva.
 # Enunciado en enunciado.md, en esta misma carpeta.
 
-GETPPID_NUMBER = 7
+GETPPID_NUMBER = 20
 
 
 def sys_getppid(kernel, process, _unused_1, _unused_2, _unused_3):

@@ -43,6 +43,17 @@ class CpuContext:
         return CpuContext(list(self.registers), self.program_counter)
 
 
+def page_fault_trap(program_counter, fault):
+    """Convierte el aviso de la MMU en una trampa para el kernel."""
+    return Trap(
+        TrapKind.PAGE_FAULT,
+        program_counter,
+        f"dirección {fault.virtual_address}: {fault.reason}",
+        fault_address=fault.virtual_address,
+        fault_on_write=fault.is_write,
+    )
+
+
 class CentralProcessingUnit:
     def __init__(self, memory, mmu):
         self.memory = memory
@@ -59,7 +70,7 @@ class CentralProcessingUnit:
         return self.memory.read_byte(physical_address)
 
     def write_virtual_byte(self, virtual_address, value):
-        physical_address = self.mmu.translate(virtual_address)
+        physical_address = self.mmu.translate(virtual_address, is_write=True)
         self.memory.write_byte(physical_address, value)
 
     def read_virtual_word(self, virtual_address):
@@ -91,7 +102,7 @@ class CentralProcessingUnit:
         try:
             instruction = self.fetch_and_decode()
         except PageFault as fault:
-            return Trap(TrapKind.PAGE_FAULT, self.program_counter, f"dirección {fault.virtual_address}")
+            return page_fault_trap(self.program_counter, fault)
         except IndexError as error:
             return Trap(TrapKind.PAGE_FAULT, self.program_counter, str(error))
         except ValueError as error:
@@ -110,7 +121,7 @@ class CentralProcessingUnit:
         try:
             self.execute(instruction)
         except PageFault as fault:
-            return Trap(TrapKind.PAGE_FAULT, self.program_counter, f"dirección {fault.virtual_address}")
+            return page_fault_trap(self.program_counter, fault)
         except IndexError as error:
             # Con la MMU apagada, una dirección más allá del final de la RAM.
             # Lo tratamos como un fallo de página: no hay memoria detrás.

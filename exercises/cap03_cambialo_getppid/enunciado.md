@@ -13,11 +13,11 @@ y tiene que devolver:
 - el pid del padre del proceso,
 - o 0 si no tiene padre (lo creó el propio kernel, o su padre ya terminó).
 
-El número de la llamada es `GETPPID_NUMBER = 7`. No hace falta que toques el
+El número de la llamada es `GETPPID_NUMBER = 20`. No hace falta que toques el
 kernel: el test registra tu función en la tabla de llamadas así:
 
 ```python
-kernel.syscall_table[7] = ("getppid", sys_getppid)
+kernel.syscall_table[20] = ("getppid", sys_getppid)
 ```
 
 Y luego ejecuta un programa que hace `fork`. El hijo imprime lo que le

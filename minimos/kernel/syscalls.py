@@ -1,4 +1,5 @@
 # Capítulo 3 del libro: book/03-llamadas-al-sistema.md (sección "La tabla de llamadas").
+# Cada capítulo siguiente añade sus llamadas a la tabla.
 #
 # Una llamada al sistema es un programa pidiendo algo al kernel. Convención:
 #   - r0 lleva el NÚMERO de la llamada.
@@ -12,6 +13,7 @@
 from minimos.machine import INSTRUCTION_SIZE
 
 from .syscalls_console import sys_print_number, sys_write
+from .syscalls_memory import sys_sbrk
 from .syscalls_process import sys_exec, sys_exit, sys_fork, sys_getpid, sys_wait
 
 SYSCALL_EXIT = 0
@@ -21,6 +23,7 @@ SYSCALL_FORK = 3
 SYSCALL_WAIT = 4
 SYSCALL_EXEC = 5
 SYSCALL_WRITE = 6
+SYSCALL_SBRK = 7
 
 # número -> (nombre, función que la atiende)
 SYSCALL_TABLE = {
@@ -31,6 +34,7 @@ SYSCALL_TABLE = {
     SYSCALL_WAIT: ("wait", sys_wait),
     SYSCALL_EXEC: ("exec", sys_exec),
     SYSCALL_WRITE: ("write", sys_write),
+    SYSCALL_SBRK: ("sbrk", sys_sbrk),
 }
 
 ERROR = 0xFFFF  # -1 en 16 bits

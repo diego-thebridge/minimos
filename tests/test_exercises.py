@@ -15,6 +15,8 @@ from exercises._soluciones import (
     cap02_rompelo_pila as solution_stack,
     cap03_cambialo_getppid as solution_getppid,
     cap03_rompelo_fork as solution_fork,
+    cap04_cambialo_encoger as solution_shrink,
+    cap04_rompelo_compartir as solution_share,
 )
 from exercises.cap00_cambialo_multiplicar import checks as multiply_checks, programa as starter_multiply
 from exercises.cap00_rompelo_trampas import checks as traps_checks, programas as starter_traps
@@ -28,6 +30,9 @@ from exercises.cap02_rompelo_pila import stack_scheduler as starter_stack
 from exercises.cap03_cambialo_getppid import checks as getppid_checks, getppid as starter_getppid
 from exercises.cap03_rompelo_fork import checks as fork_checks, respuestas as starter_fork_answers
 from exercises.cap03_rompelo_fork import roto as starter_fork
+from exercises.cap04_cambialo_encoger import checks as shrink_checks, sbrk as starter_shrink
+from exercises.cap04_rompelo_compartir import checks as share_checks, respuestas as starter_share_answers
+from exercises.cap04_rompelo_compartir import roto as starter_share
 
 # (nombre, comprobación, argumentos con la solución, argumentos con el inicio)
 EXERCISE_CHECKS = [
@@ -54,6 +59,12 @@ EXERCISE_CHECKS = [
     ("getppid", getppid_checks.check_getppid, (solution_getppid,), (starter_getppid,)),
     ("fork_roto", fork_checks.check_fork_is_broken, (solution_fork,), (starter_fork,)),
     ("fork_respuesta", fork_checks.check_answer, (solution_fork, solution_fork), (starter_fork, starter_fork_answers)),
+    ("encoger_break", shrink_checks.check_shrink_returns_old_break, (solution_shrink,), (starter_shrink,)),
+    ("encoger_libera", shrink_checks.check_shrink_frees_pages, (solution_shrink,), (starter_shrink,)),
+    ("encoger_fallo", shrink_checks.check_freed_memory_is_gone, (solution_shrink,), (starter_shrink,)),
+    ("compartir_roto", share_checks.check_memory_is_shared, (solution_share,), (starter_share,)),
+    ("compartir_respuesta", share_checks.check_answer,
+     (solution_share, solution_share), (starter_share, starter_share_answers)),
 ]
 
 @pytest.mark.parametrize("name, check, solution_args, _starter_args", EXERCISE_CHECKS,

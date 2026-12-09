@@ -26,9 +26,13 @@ class Trap:
     program_counter: dónde estaba el programa cuando saltó la trampa.
         En una llamada al sistema apunta a la propia instrucción SYSCALL;
         es el kernel quien decide avanzar a la siguiente.
-    detail: información extra, por ejemplo la dirección que causó un fallo.
+    detail: información extra, como texto legible.
+    fault_address: en un fallo de página, la dirección virtual que falló.
+    fault_on_write: en un fallo de página, si era una escritura.
     """
 
     kind: TrapKind
     program_counter: int
     detail: str = ""
+    fault_address: int = None
+    fault_on_write: bool = False

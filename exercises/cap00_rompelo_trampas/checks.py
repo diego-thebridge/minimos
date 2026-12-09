@@ -1,6 +1,6 @@
 # Comprobaciones del ejercicio. Reciben el módulo con tu solución.
 
-from minimos.machine import CpuContext, Machine, REGISTER_COUNT, TrapKind
+from minimos.machine import CpuContext, Machine, PageTableEntry, REGISTER_COUNT, TrapKind
 from minimos.programs.assembler import assemble
 from tests.helpers import run_on_bare_machine
 
@@ -22,7 +22,7 @@ def run_with_only_page_zero(source):
 
     machine.write_physical(0, assemble(source))
     page_table = [None] * machine.virtual_page_count
-    page_table[0] = 0
+    page_table[0] = PageTableEntry(0)
     machine.set_page_table(page_table)
     machine.write_context(CpuContext([0] * REGISTER_COUNT, 0))
     machine.set_trap_handler(handle_trap)

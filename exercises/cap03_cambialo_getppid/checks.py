@@ -8,7 +8,7 @@ PROGRAM = """
     JZ r0, hijo
     LOADI r0, 4            ; padre: wait()
     SYSCALL
-    LOADI r0, 7            ; getppid(): al padre lo creó el kernel
+    LOADI r0, 20           ; getppid(): al padre lo creó el kernel
     SYSCALL
     MOV r1, r0
     LOADI r0, 1            ; print_number
@@ -17,7 +17,7 @@ PROGRAM = """
     LOADI r1, 0
     SYSCALL
 hijo:
-    LOADI r0, 7            ; getppid()
+    LOADI r0, 20           ; getppid()
     SYSCALL
     MOV r1, r0
     LOADI r0, 1            ; print_number

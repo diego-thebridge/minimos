@@ -67,7 +67,7 @@ def test_processes_share_virtual_address_zero_without_clashing():
     _machine, kernel, _trace = make_kernel()
     process_a = spawn_source(kernel, "A", make_counter_source(1, 1))
     process_b = spawn_source(kernel, "B", make_counter_source(1, 1))
-    assert process_a.page_table[0] != process_b.page_table[0]
+    assert process_a.page_table[0].frame != process_b.page_table[0].frame
 
 
 def test_memory_is_returned_when_a_process_ends():

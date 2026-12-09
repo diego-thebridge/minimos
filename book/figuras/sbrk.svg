@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
+    </marker>
+  </defs>
+  <rect width="720" height="300" fill="#ffffff"/>
+  <text x="150" y="26" font-size="14" font-weight="bold" text-anchor="middle" fill="#374151">antes de sbrk(300)</text>
+  <text x="500" y="26" font-size="14" font-weight="bold" text-anchor="middle" fill="#374151">después</text>
+  <g font-family="Menlo, Consolas, monospace" font-size="11" fill="#6b7280" text-anchor="end">
+    <text x="66" y="74">0x8000</text><text x="66" y="124">0x8100</text><text x="66" y="174">0x8200</text><text x="66" y="224">0x8300</text>
+    <text x="416" y="74">0x8000</text><text x="416" y="124">0x8100</text><text x="416" y="174">0x8200</text><text x="416" y="224">0x8300</text>
+  </g>
+  <!-- Antes -->
+  <rect x="74" y="70" width="160" height="50" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/>
+  <text x="154" y="99" font-size="12" text-anchor="middle" fill="#14532d">página 128 (datos)</text>
+  <rect x="74" y="120" width="160" height="100" fill="#f9fafb" stroke="#d1d5db" stroke-dasharray="5 4"/>
+  <text x="154" y="174" font-size="12" text-anchor="middle" fill="#9ca3af">sin páginas</text>
+  <line x1="74" y1="120" x2="250" y2="120" stroke="#db2777" stroke-width="3"/>
+  <text x="256" y="124" font-size="12" fill="#831843" font-weight="bold">break</text>
+  <!-- Después -->
+  <rect x="424" y="70" width="160" height="50" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/>
+  <text x="504" y="99" font-size="12" text-anchor="middle" fill="#14532d">página 128 (datos)</text>
+  <rect x="424" y="120" width="160" height="50" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="504" y="149" font-size="12" text-anchor="middle" fill="#14532d">página 129 · marco 4</text>
+  <rect x="424" y="170" width="160" height="50" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="504" y="190" font-size="12" text-anchor="middle" fill="#14532d">página 130 · marco 5</text>
+  <rect x="424" y="196" width="160" height="24" fill="#ffffff" fill-opacity="0.7" stroke="none"/>
+  <text x="504" y="213" font-size="10" text-anchor="middle" fill="#6b7280">reservado, sin usar</text>
+  <line x1="424" y1="196" x2="600" y2="196" stroke="#db2777" stroke-width="3"/>
+  <text x="606" y="192" font-size="12" fill="#831843" font-weight="bold">break</text>
+  <text x="606" y="207" font-size="11" fill="#831843" font-family="Menlo, Consolas, monospace">0x822C</text>
+  <path d="M600,124 L600,184" stroke="#db2777" stroke-width="1.5" marker-end="url(#f)"/>
+  <text x="606" y="158" font-size="11" fill="#831843">+300</text>
+  <path d="M270,160 L370,160" stroke="#374151" stroke-width="2" marker-end="url(#f)"/>
+  <text x="320" y="150" font-size="12" text-anchor="middle" fill="#374151">sbrk(300)</text>
+  <text x="320" y="180" font-size="11" text-anchor="middle" fill="#6b7280">devuelve 0x8100</text>
+  <text x="360" y="262" font-size="12" text-anchor="middle" fill="#374151">El kernel reparte páginas enteras: 300 bytes tocan dos páginas, así que reserva dos marcos.</text>
+  <text x="360" y="282" font-size="12" text-anchor="middle" fill="#374151">Lo que queda por encima del break dentro de la última página existe, pero no es "del programa".</text>
+</svg>

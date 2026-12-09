@@ -6,9 +6,9 @@
 #   exit(c)  termina el proceso con el código c.
 #   wait()   espera a que termine un hijo y recoge su código.
 
-from minimos.machine import INSTRUCTION_SIZE, CpuContext
+from minimos.machine import INSTRUCTION_SIZE, CpuContext, PageTableEntry
 
-from .loader import ARGUMENTS_ADDRESS, MAX_ARGUMENT_LENGTH, load_program
+from .loader import ARGUMENTS_ADDRESS, HEAP_START, MAX_ARGUMENT_LENGTH, load_program
 from .process import ProcessState
 from .user_memory import BadUserAddress, copy_string_from_user, copy_to_user
 
@@ -40,6 +40,7 @@ def sys_fork(kernel, process, _unused_1, _unused_2, _unused_3):
 
     child.parent_pid = process.pid
     child.priority = process.priority
+    child.break_address = process.break_address
     # Los registros del hijo son una copia de los del padre, con el pc ya
     # avanzado tras la SYSCALL. Solo cambia r0: el hijo recibe un 0.
     child.saved_context = process.saved_context.copy()
@@ -51,20 +52,23 @@ def sys_fork(kernel, process, _unused_1, _unused_2, _unused_3):
 
 
 def copy_memory(kernel, parent):
-    """Copia página a página la memoria del padre en marcos nuevos."""
+    """Copia página a página la memoria del padre en marcos nuevos.
+
+    Cada página del hijo tiene los mismos permisos que la del padre.
+    """
     machine = kernel.machine
     page_size = machine.page_size
     page_table = [None] * len(parent.page_table)
     frames = []
     try:
-        for virtual_page, parent_frame in enumerate(parent.page_table):
-            if parent_frame is None:
+        for virtual_page, parent_entry in enumerate(parent.page_table):
+            if parent_entry is None:
                 continue
             child_frame = kernel.frame_allocator.allocate_frame()
             frames.append(child_frame)
-            content = machine.read_physical(parent_frame * page_size, page_size)
+            content = machine.read_physical(parent_entry.frame * page_size, page_size)
             machine.write_physical(child_frame * page_size, content)
-            page_table[virtual_page] = child_frame
+            page_table[virtual_page] = PageTableEntry(child_frame, writable=parent_entry.writable)
     except MemoryError:
         for frame in frames:
             kernel.frame_allocator.free_frame(frame)
@@ -130,6 +134,7 @@ def sys_exec(kernel, process, line_address, _unused_1, _unused_2):
 
     registers = [0, ARGUMENTS_ADDRESS, len(argument), 0]
     process.saved_context = CpuContext(registers, 0)
+    process.break_address = HEAP_START
     process.name = name
     kernel.record_event("exec", pid=process.pid, name=name)
     return None

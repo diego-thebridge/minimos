@@ -17,6 +17,7 @@ python -m minimos run 0       # la máquina desnuda, instrucción a instrucción
 python -m minimos run 1       # dos procesos y sus cambios de contexto
 python -m minimos run 2       # planificación round-robin con diagrama de Gantt
 python -m minimos run 3       # fork, exec, exit y wait
+python -m minimos run 4       # tablas de páginas, sbrk y protección de memoria
 python -m pytest              # tests del proyecto
 ```
 
@@ -28,7 +29,7 @@ python -m pytest              # tests del proyecto
 | 1 | [Procesos y cambio de contexto](book/01-procesos.md) | Escrito |
 | 2 | [Planificación](book/02-planificacion.md) | Escrito |
 | 3 | [Llamadas al sistema](book/03-llamadas-al-sistema.md) | Escrito |
-| 4 | Espacios de direcciones y paginación | Pendiente |
+| 4 | [Espacios de direcciones y paginación](book/04-paginacion.md) | Escrito |
 | 5 | Fallos de página y reemplazo | Pendiente |
 | 6 | Concurrencia: locks y condiciones de carrera | Pendiente |
 | 7 | Sistema de ficheros | Pendiente |
