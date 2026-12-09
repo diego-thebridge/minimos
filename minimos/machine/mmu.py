@@ -15,6 +15,11 @@
 # Además, la MMU apunta en la entrada si la página se ha usado (accessed) y
 # si se ha escrito en ella (dirty). El kernel lo aprovecha en el capítulo 5.
 #
+# Capítulo 5 (book/05-memoria-virtual.md): una entrada puede existir pero
+# estar marcada como "no presente" (present=False). La página es del proceso,
+# pero ahora mismo está en el disco, no en la RAM. Usarla también provoca un
+# fallo de página, y el kernel la trae de vuelta.
+#
 # Si no hay tabla de páginas (None), la MMU está apagada y cada dirección
 # virtual es igual a la física.
 
@@ -33,6 +38,7 @@ class PageTableEntry:
     writable: bool = True      # ¿Se puede escribir? Si no, es de solo lectura.
     accessed: bool = False     # La MMU lo pone a True cada vez que se usa.
     dirty: bool = False        # La MMU lo pone a True cada vez que se escribe.
+    present: bool = True       # Capítulo 5: False si la página está en el disco.
 
 
 class PageFault(Exception):
@@ -60,6 +66,8 @@ class MemoryManagementUnit:
         if page_number >= len(self.page_table) or self.page_table[page_number] is None:
             raise PageFault(virtual_address, is_write, "la página no existe")
         entry = self.page_table[page_number]
+        if not entry.present:
+            raise PageFault(virtual_address, is_write, "la página está en el disco")
         if is_write and not entry.writable:
             raise PageFault(virtual_address, is_write, "escritura en una página de solo lectura")
 

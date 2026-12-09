@@ -17,6 +17,8 @@ from exercises._soluciones import (
     cap03_rompelo_fork as solution_fork,
     cap04_cambialo_encoger as solution_shrink,
     cap04_rompelo_compartir as solution_share,
+    cap05_cambialo_lru as solution_lru,
+    cap05_rompelo_sucia as solution_dirty,
 )
 from exercises.cap00_cambialo_multiplicar import checks as multiply_checks, programa as starter_multiply
 from exercises.cap00_rompelo_trampas import checks as traps_checks, programas as starter_traps
@@ -33,6 +35,9 @@ from exercises.cap03_rompelo_fork import roto as starter_fork
 from exercises.cap04_cambialo_encoger import checks as shrink_checks, sbrk as starter_shrink
 from exercises.cap04_rompelo_compartir import checks as share_checks, respuestas as starter_share_answers
 from exercises.cap04_rompelo_compartir import roto as starter_share
+from exercises.cap05_cambialo_lru import checks as lru_checks, lru as starter_lru
+from exercises.cap05_rompelo_sucia import checks as dirty_checks, respuestas as starter_dirty_answers
+from exercises.cap05_rompelo_sucia import roto as starter_dirty
 
 # (nombre, comprobación, argumentos con la solución, argumentos con el inicio)
 EXERCISE_CHECKS = [
@@ -65,6 +70,12 @@ EXERCISE_CHECKS = [
     ("compartir_roto", share_checks.check_memory_is_shared, (solution_share,), (starter_share,)),
     ("compartir_respuesta", share_checks.check_answer,
      (solution_share, solution_share), (starter_share, starter_share_answers)),
+    ("lru_ostep", lru_checks.check_ostep_example, (solution_lru,), (starter_lru,)),
+    ("lru_belady", lru_checks.check_no_belady, (solution_lru,), (starter_lru,)),
+    ("lru_kernel", lru_checks.check_inside_the_kernel, (solution_lru,), (starter_lru,)),
+    ("sucia_rota", dirty_checks.check_is_broken, (solution_dirty,), (starter_dirty,)),
+    ("sucia_respuesta", dirty_checks.check_answer,
+     (solution_dirty, solution_dirty), (starter_dirty, starter_dirty_answers)),
 ]
 
 @pytest.mark.parametrize("name, check, solution_args, _starter_args", EXERCISE_CHECKS,

@@ -1,4 +1,4 @@
-# Capítulos 0 a 3 del libro.
+# Capítulos 0 a 5 del libro.
 #
 # Convierte los eventos de la traza en frases legibles.
 
@@ -43,6 +43,13 @@ def describe_event(event, names_by_pid):
         return f"{when} kernel  → {name(details['pid'])} termina con código {details['status']}{reason}"
     if event.kind == "idle":
         return f"{when} kernel  → no queda ningún proceso listo"
+    if event.kind == "swap_out":
+        how = "la copia al disco" if details["written"] else "no la copia: el disco ya la tiene igual"
+        return (f"{when} kernel  → saca la página {details['page']} de {name(details['pid'])} "
+                f"del marco {details['frame']} al hueco {details['slot']} ({how})")
+    if event.kind == "swap_in":
+        return (f"{when} kernel  → trae la página {details['page']} de {name(details['pid'])} "
+                f"del hueco {details['slot']} al marco {details['frame']}")
     if event.kind == "halt":
         return f"{when} máquina → apagada"
     return f"{when} {event.source} → {event.kind} {details}"

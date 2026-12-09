@@ -233,9 +233,11 @@ traduce con `flags2perm()`. Así el código queda sin `PTE_W`, como el nuestro.
 
 `sys_sbrk()` está en
 [`kernel/sysproc.c`](https://github.com/mit-pdos/xv6-riscv/blob/riscv/kernel/sysproc.c).
-En la versión actual de xv6 tiene dos modos. `SBRK_EAGER` llama a
+En la versión actual de xv6 tiene dos modos, y la biblioteca de usuario
+([`user/ulib.c`](https://github.com/mit-pdos/xv6-riscv/blob/riscv/user/ulib.c))
+ofrece una función para cada uno. `sbrk()` usa el modo `SBRK_EAGER`: llama a
 `growproc()` (en `kernel/proc.c`), que reserva los marcos en el momento,
-como el nuestro. El modo por defecto es **perezoso**: solo sube el tamaño
+como el nuestro. `sbrklazy()` usa el modo **perezoso**: solo sube el tamaño
 del proceso, `p->sz`, sin reservar nada. Cuando el programa toca por primera
 vez una de esas páginas, salta un fallo de página; `usertrap()`, en
 `kernel/trap.c`, ve que la dirección está por debajo de `p->sz` y llama a

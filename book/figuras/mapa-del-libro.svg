@@ -16,7 +16,7 @@
   <text x="36" y="272" font-size="13" fill="#1e3a8a" font-weight="bold">La memoria</text>
   <g font-size="13" fill="#111827">
     <rect x="36" y="278" width="130" height="28" rx="6" fill="#dbeafe"/><text x="46" y="297">4 · Paginación</text>
-    <rect x="174" y="278" width="130" height="28" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-dasharray="4 3"/><text x="184" y="297">5 · Reemplazo</text>
+    <rect x="174" y="278" width="130" height="28" rx="6" fill="#dbeafe"/><text x="184" y="297">5 · Reemplazo</text>
   </g>
 
   <!-- Concurrencia -->

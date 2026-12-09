@@ -1,6 +1,7 @@
 # Capítulos 1 y 2 del libro: book/01-procesos.md y book/02-planificacion.md.
 # El capítulo 3 (book/03-llamadas-al-sistema.md) añade dormir y despertar,
-# la consola y el catálogo de programas para exec.
+# la consola y el catálogo de programas para exec. El capítulo 5
+# (book/05-memoria-virtual.md) añade el área de intercambio en el disco.
 #
 # El kernel. Su trabajo, en este punto del libro, es:
 #   - crear procesos (spawn),
@@ -17,7 +18,9 @@ from .console import Console
 from .context_switch import restore_context, save_context
 from .frame_allocator import FrameAllocator
 from .loader import load_program
+from .paging import evict_one_page, handle_page_fault, record_page_usage
 from .process import ProcessState, ProcessTable
+from .replacement import FifoPolicy
 from .scheduler import RoundRobinScheduler
 from .syscalls import SYSCALL_TABLE, handle_system_call
 
@@ -25,7 +28,8 @@ DEFAULT_QUANTUM = 10
 
 
 class Kernel:
-    def __init__(self, machine, scheduler=None, quantum=DEFAULT_QUANTUM, console=None):
+    def __init__(self, machine, scheduler=None, quantum=DEFAULT_QUANTUM, console=None,
+                 swap=None, replacement_policy=None):
         self.machine = machine
         self.scheduler = scheduler if scheduler is not None else RoundRobinScheduler()
         self.quantum = quantum
@@ -43,6 +47,13 @@ class Kernel:
         self.console = console if console is not None else Console()
         self.syscall_table = dict(SYSCALL_TABLE)
         self.program_catalog = {}
+        # Capítulo 5: si hay área de intercambio, cuando faltan marcos el
+        # kernel echa páginas al disco en vez de rendirse.
+        self.swap = swap
+        self.replacement_policy = replacement_policy if replacement_policy is not None else FifoPolicy()
+        if swap is not None:
+            self.frame_allocator.policy = self.replacement_policy
+            self.frame_allocator.reclaim = lambda: evict_one_page(self)
 
         machine.set_trap_handler(self.handle_trap)
         machine.set_timer_interval(quantum)
@@ -89,11 +100,18 @@ class Kernel:
         """
         process = self.current_process
         self.save_context(process)
+        if self.swap is not None:
+            record_page_usage(self)  # Capítulo 5.
 
         if trap.kind == TrapKind.TIMER_INTERRUPT:
             self.yield_cpu(process)
         elif trap.kind == TrapKind.SYSTEM_CALL:
             handle_system_call(self, process)
+        elif (trap.kind == TrapKind.PAGE_FAULT and self.swap is not None
+              and handle_page_fault(self, process, trap.fault_address)):
+            # Capítulo 5: la página estaba en el disco y ya está en la RAM.
+            # El pc sigue en la instrucción que falló: el proceso la repite.
+            pass
         else:
             # Instrucción ilegal o fallo de página: el kernel mata al proceso.
             # Así un programa con errores no tumba la máquina entera.
@@ -137,6 +155,10 @@ class Kernel:
             self.frame_allocator.free_frame(frame_number)
         process.frames = []
         process.page_table = []
+        # Capítulo 5: también sus copias en el disco.
+        for slot in process.swap_slots.values():
+            self.swap.free_slot(slot)
+        process.swap_slots = {}
 
     def write_to_file(self, process, file_descriptor, address, length):
         """Escribir en un fichero. Hasta el capítulo 7 no hay ficheros."""

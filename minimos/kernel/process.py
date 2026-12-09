@@ -47,6 +47,9 @@ class Process:
     sleep_channel: object = None
     # Fin de la memoria de datos del proceso: sbrk la mueve (capítulo 4).
     break_address: int = 0x8100
+    # Capítulo 5: página virtual -> hueco del área de intercambio donde hay
+    # una copia de esa página en el disco.
+    swap_slots: dict = field(default_factory=dict)
 
 
 class ProcessTable:

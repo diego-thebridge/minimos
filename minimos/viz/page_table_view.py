@@ -12,6 +12,11 @@ def format_page_table(process, page_size):
             continue
         start = virtual_page * page_size
         end = start + page_size - 1
+        if not entry.present:
+            # Capítulo 5: la página existe, pero ahora está en el disco.
+            slot = process.swap_slots.get(virtual_page)
+            lines.append(f"    {virtual_page:>6}   0x{start:04X} – 0x{end:04X}      →  en el disco, hueco {slot}")
+            continue
         permissions = "lectura y escritura" if entry.writable else "solo lectura"
         lines.append(
             f"    {virtual_page:>6}   0x{start:04X} – 0x{end:04X}      →  {entry.frame:>5}   {permissions:<20}"

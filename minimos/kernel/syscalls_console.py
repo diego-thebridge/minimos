@@ -2,6 +2,7 @@
 #
 # Llamadas al sistema para enseñar cosas en la pantalla.
 
+from .paging import make_resident
 from .user_memory import BadUserAddress, copy_from_user
 
 ERROR = 0xFFFF
@@ -22,6 +23,7 @@ def sys_write(kernel, process, file_descriptor, address, length):
     """
     if file_descriptor != CONSOLE_FILE_DESCRIPTOR:
         return kernel.write_to_file(process, file_descriptor, address, length)
+    make_resident(kernel, process, address, length)  # Capítulo 5.
     try:
         data = copy_from_user(kernel.machine, process, address, length)
     except BadUserAddress:

@@ -13,6 +13,7 @@ from minimos.demos import (
     chapter_02_scheduling,
     chapter_03_syscalls,
     chapter_04_paging,
+    chapter_05_swapping,
 )
 
 CHAPTERS = {
@@ -21,6 +22,7 @@ CHAPTERS = {
     2: ("Planificación round-robin", chapter_02_scheduling.run_demo),
     3: ("Llamadas al sistema: fork, exec, exit y wait", chapter_03_syscalls.run_demo),
     4: ("Espacios de direcciones y paginación", chapter_04_paging.run_demo),
+    5: ("Memoria virtual: fallos de página y reemplazo", chapter_05_swapping.run_demo),
 }
 
 

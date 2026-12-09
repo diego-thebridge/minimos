@@ -27,6 +27,8 @@ pytest exercises/cap02_cambialo_prioridades
 | 3 | [Un fork que no distingue](cap03_rompelo_fork/enunciado.md) | Rómpelo |
 | 4 | [Que sbrk también sepa encoger](cap04_cambialo_encoger/enunciado.md) | Cámbialo |
 | 4 | [Un fork que comparte en vez de copiar](cap04_rompelo_compartir/enunciado.md) | Rómpelo |
+| 5 | [Reemplazo LRU](cap05_cambialo_lru/enunciado.md) | Cámbialo |
+| 5 | [Olvidarse de la marca "escrita"](cap05_rompelo_sucia/enunciado.md) | Rómpelo |
 
 Las soluciones están en [`_soluciones/`](_soluciones/). Inténtalo antes de
 mirarlas.

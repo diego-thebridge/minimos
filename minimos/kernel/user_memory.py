@@ -27,6 +27,10 @@ def translate_user_address(machine, process, virtual_address, for_writing=False)
     entry = process.page_table[page_number]
     if entry is None or (for_writing and not entry.writable):
         raise BadUserAddress(virtual_address)
+    if not entry.present:
+        # Capítulo 5: la página está en el disco. Quien llama tenía que
+        # haberla traído antes con make_resident (minimos/kernel/paging.py).
+        raise BadUserAddress(virtual_address)
     return entry.frame * machine.page_size + offset
 
 

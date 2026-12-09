@@ -9,10 +9,12 @@
 from minimos.machine import INSTRUCTION_SIZE, CpuContext, PageTableEntry
 
 from .loader import ARGUMENTS_ADDRESS, HEAP_START, MAX_ARGUMENT_LENGTH, load_program
+from .paging import make_resident, read_page_content
 from .process import ProcessState
 from .user_memory import BadUserAddress, copy_string_from_user, copy_to_user
 
 ERROR = 0xFFFF
+MAX_EXEC_LINE = 64  # El texto que recibe exec, como mucho.
 
 
 def sys_exit(kernel, process, exit_status, _unused_1, _unused_2):
@@ -64,9 +66,12 @@ def copy_memory(kernel, parent):
         for virtual_page, parent_entry in enumerate(parent.page_table):
             if parent_entry is None:
                 continue
+            # Primero leemos la página del padre (de la RAM o, desde el
+            # capítulo 5, del disco) y luego reservamos el marco del hijo:
+            # reservar puede echar al disco justo esa página del padre.
+            content = read_page_content(kernel, parent, virtual_page)
             child_frame = kernel.frame_allocator.allocate_frame()
             frames.append(child_frame)
-            content = machine.read_physical(parent_entry.frame * page_size, page_size)
             machine.write_physical(child_frame * page_size, content)
             page_table[virtual_page] = PageTableEntry(child_frame, writable=parent_entry.writable)
     except MemoryError:
@@ -110,8 +115,9 @@ def sys_exec(kernel, process, line_address, _unused_1, _unused_2):
     r2 = su longitud. Si el programa no existe, devuelve -1 y el proceso
     sigue con su programa de siempre.
     """
+    make_resident(kernel, process, line_address, MAX_EXEC_LINE)
     try:
-        line = copy_string_from_user(kernel.machine, process, line_address)
+        line = copy_string_from_user(kernel.machine, process, line_address, MAX_EXEC_LINE)
     except BadUserAddress:
         return ERROR
     words = line.strip().split(" ", 1)
