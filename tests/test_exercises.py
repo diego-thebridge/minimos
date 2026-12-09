@@ -13,6 +13,8 @@ from exercises._soluciones import (
     cap01_rompelo_contexto as solution_context,
     cap02_cambialo_prioridades as solution_priority,
     cap02_rompelo_pila as solution_stack,
+    cap03_cambialo_getppid as solution_getppid,
+    cap03_rompelo_fork as solution_fork,
 )
 from exercises.cap00_cambialo_multiplicar import checks as multiply_checks, programa as starter_multiply
 from exercises.cap00_rompelo_trampas import checks as traps_checks, programas as starter_traps
@@ -23,6 +25,9 @@ from exercises.cap02_cambialo_prioridades import checks as priority_checks
 from exercises.cap02_cambialo_prioridades import priority_scheduler as starter_priority
 from exercises.cap02_rompelo_pila import checks as stack_checks, respuestas as starter_stack_answers
 from exercises.cap02_rompelo_pila import stack_scheduler as starter_stack
+from exercises.cap03_cambialo_getppid import checks as getppid_checks, getppid as starter_getppid
+from exercises.cap03_rompelo_fork import checks as fork_checks, respuestas as starter_fork_answers
+from exercises.cap03_rompelo_fork import roto as starter_fork
 
 # (nombre, comprobación, argumentos con la solución, argumentos con el inicio)
 EXERCISE_CHECKS = [
@@ -46,6 +51,9 @@ EXERCISE_CHECKS = [
     ("pila_prediccion", stack_checks.check_prediction,
      (solution_stack, solution_stack), (starter_stack, starter_stack_answers)),
     ("pila_hambre", stack_checks.check_starvation, (solution_stack,), (starter_stack,)),
+    ("getppid", getppid_checks.check_getppid, (solution_getppid,), (starter_getppid,)),
+    ("fork_roto", fork_checks.check_fork_is_broken, (solution_fork,), (starter_fork,)),
+    ("fork_respuesta", fork_checks.check_answer, (solution_fork, solution_fork), (starter_fork, starter_fork_answers)),
 ]
 
 @pytest.mark.parametrize("name, check, solution_args, _starter_args", EXERCISE_CHECKS,

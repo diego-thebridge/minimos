@@ -6,10 +6,10 @@
   <text x="560" y="26" font-size="14" text-anchor="middle" font-weight="bold" fill="#111827">RAM de verdad (marcos)</text>
   <g font-size="12">
     <rect x="30" y="36" width="140" height="44" fill="#dbeafe" stroke="#3b82f6"/><text x="40" y="62" fill="#1e3a8a">página 0 · código</text>
-    <rect x="30" y="80" width="140" height="44" fill="#eff6ff" stroke="#3b82f6"/><text x="40" y="106" fill="#1e3a8a">página 1 · datos</text>
+    <rect x="30" y="80" width="140" height="44" fill="#eff6ff" stroke="#3b82f6"/><text x="40" y="106" fill="#1e3a8a">página 128 · datos</text>
     <text x="24" y="50" font-size="10" fill="#6b7280" text-anchor="end">0</text>
     <rect x="30" y="196" width="140" height="44" fill="#fce7f3" stroke="#db2777"/><text x="40" y="222" fill="#831843">página 0 · código</text>
-    <rect x="30" y="240" width="140" height="44" fill="#fdf2f8" stroke="#db2777"/><text x="40" y="266" fill="#831843">página 1 · datos</text>
+    <rect x="30" y="240" width="140" height="44" fill="#fdf2f8" stroke="#db2777"/><text x="40" y="266" fill="#831843">página 128 · datos</text>
     <text x="24" y="210" font-size="10" fill="#6b7280" text-anchor="end">0</text>
 
     <rect x="490" y="36" width="140" height="40" fill="#dbeafe" stroke="#3b82f6"/><text x="500" y="60" fill="#1e3a8a">marco 0 · A</text>

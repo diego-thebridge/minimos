@@ -23,6 +23,8 @@ pytest exercises/cap02_cambialo_prioridades
 | 1 | [Un cambio de contexto a medias](cap01_rompelo_contexto/enunciado.md) | Rómpelo |
 | 2 | [Planificación por prioridades](cap02_cambialo_prioridades/enunciado.md) | Cámbialo |
 | 2 | [Una pila en vez de una cola](cap02_rompelo_pila/enunciado.md) | Rómpelo |
+| 3 | [Una llamada al sistema nueva](cap03_cambialo_getppid/enunciado.md) | Cámbialo |
+| 3 | [Un fork que no distingue](cap03_rompelo_fork/enunciado.md) | Rómpelo |
 
 Las soluciones están en [`_soluciones/`](_soluciones/). Inténtalo antes de
 mirarlas.

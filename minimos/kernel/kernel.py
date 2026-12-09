@@ -1,4 +1,6 @@
 # Capítulos 1 y 2 del libro: book/01-procesos.md y book/02-planificacion.md.
+# El capítulo 3 (book/03-llamadas-al-sistema.md) añade dormir y despertar,
+# la consola y el catálogo de programas para exec.
 #
 # El kernel. Su trabajo, en este punto del libro, es:
 #   - crear procesos (spawn),
@@ -11,18 +13,19 @@
 
 from minimos.machine import TrapKind
 
+from .console import Console
 from .context_switch import restore_context, save_context
 from .frame_allocator import FrameAllocator
 from .loader import load_program
 from .process import ProcessState, ProcessTable
 from .scheduler import RoundRobinScheduler
-from .syscalls import handle_system_call
+from .syscalls import SYSCALL_TABLE, handle_system_call
 
 DEFAULT_QUANTUM = 10
 
 
 class Kernel:
-    def __init__(self, machine, scheduler=None, quantum=DEFAULT_QUANTUM):
+    def __init__(self, machine, scheduler=None, quantum=DEFAULT_QUANTUM, console=None):
         self.machine = machine
         self.scheduler = scheduler if scheduler is not None else RoundRobinScheduler()
         self.quantum = quantum
@@ -34,6 +37,12 @@ class Kernel:
         # Funciones que la visualización quiere que llamemos en cada cambio
         # de contexto. Reciben (kernel, proceso_que_sale, proceso_que_entra).
         self.context_switch_observers = []
+        # Capítulo 3: la consola, la tabla de llamadas al sistema (cada kernel
+        # tiene su copia, así los ejercicios pueden añadir filas) y los
+        # programas que exec sabe arrancar, por nombre.
+        self.console = console if console is not None else Console()
+        self.syscall_table = dict(SYSCALL_TABLE)
+        self.program_catalog = {}
 
         machine.set_trap_handler(self.handle_trap)
         machine.set_timer_interval(quantum)
@@ -52,6 +61,14 @@ class Kernel:
         self.scheduler.add_ready_process(process)
         self._record("spawn", pid=process.pid, name=name)
         return process
+
+    def install_program(self, name, program_bytes):
+        """Deja un programa disponible para exec con ese nombre."""
+        self.program_catalog[name] = program_bytes
+
+    def find_program(self, name):
+        """Busca el programa que exec tiene que cargar. None si no existe."""
+        return self.program_catalog.get(name)
 
     # --- Arrancar -------------------------------------------------------------
 
@@ -98,13 +115,53 @@ class Kernel:
         self._record("print", pid=process.pid, number=number)
 
     def terminate_process(self, process, exit_status, reason=""):
-        """Termina un proceso: libera su memoria y lo deja como zombi."""
+        """Termina un proceso: libera su memoria y lo deja como zombi.
+
+        La ficha se queda en la tabla con el código de salida hasta que el
+        padre la recoja con wait (capítulo 3). Si el padre está dormido
+        esperando, lo despierta.
+        """
         process.state = ProcessState.ZOMBIE
         process.exit_status = exit_status
+        self.free_memory(process)
+        # Los hijos que deja huérfanos ya no tienen a quién avisar.
+        for other in self.process_table.live_processes():
+            if other.parent_pid == process.pid:
+                other.parent_pid = None
+        self._record("exit", pid=process.pid, status=exit_status, reason=reason)
+        if process.parent_pid is not None:
+            self.wakeup(("wait", process.parent_pid))
+
+    def free_memory(self, process):
         for frame_number in process.frames:
             self.frame_allocator.free_frame(frame_number)
         process.frames = []
-        self._record("exit", pid=process.pid, status=exit_status, reason=reason)
+        process.page_table = []
+
+    def write_to_file(self, process, file_descriptor, address, length):
+        """Escribir en un fichero. Hasta el capítulo 7 no hay ficheros."""
+        return 0xFFFF
+
+    # --- Dormir y despertar (capítulo 3) -------------------------------------
+
+    def sleep(self, process, channel):
+        """El proceso deja de competir por la CPU hasta que alguien lo despierte.
+
+        `channel` es cualquier valor que identifique aquello que espera. Quien
+        provoque ese suceso llamará a wakeup con el mismo valor.
+        """
+        process.state = ProcessState.SLEEPING
+        process.sleep_channel = channel
+        self._record("sleep", pid=process.pid, channel=str(channel))
+
+    def wakeup(self, channel):
+        """Despierta a todos los procesos que duermen en `channel`."""
+        for process in self.process_table.live_processes():
+            if process.state == ProcessState.SLEEPING and process.sleep_channel == channel:
+                process.state = ProcessState.RUNNABLE
+                process.sleep_channel = None
+                self.scheduler.add_ready_process(process)
+                self._record("wakeup", pid=process.pid, channel=str(channel))
 
     # --- Planificación y cambio de contexto ----------------------------------
 
@@ -124,7 +181,13 @@ class Kernel:
         next_process = self.scheduler.choose_next_process()
         if next_process is None:
             self.current_process = None
-            self._record("idle")
+            sleeping = [process.pid for process in self.process_table.live_processes()
+                        if process.state == ProcessState.SLEEPING]
+            if sleeping:
+                # Todos esperan algo que ya nunca va a pasar: bloqueo total.
+                self._record("deadlock", sleeping=tuple(sleeping))
+            else:
+                self._record("idle")
             self.machine.halt()
             return
 
@@ -148,6 +211,10 @@ class Kernel:
         restore_context(self.machine, process)
 
     # --- Interno ------------------------------------------------------------------
+
+    def record_event(self, kind, **details):
+        """Anota un suceso en la traza. Lo usan también las llamadas al sistema."""
+        self._record(kind, **details)
 
     def _record(self, kind, **details):
         if self.machine.trace is not None:

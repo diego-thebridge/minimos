@@ -44,7 +44,7 @@ def test_kernel_halts_machine_when_no_process_is_left():
 def test_faulty_process_is_killed_and_the_rest_continue():
     _machine, kernel, _trace = make_kernel(quantum=3)
     faulty = spawn_source(kernel, "roto", """
-        LOADI r1, 0x8000       ; una dirección que este proceso no tiene
+        LOADI r1, 0x4000       ; una dirección que este proceso no tiene
         LOAD r2, [r1]
     """)
     healthy = spawn_source(kernel, "sano", make_counter_source(1, 3))
