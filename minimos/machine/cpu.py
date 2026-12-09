@@ -160,6 +160,13 @@ class CentralProcessingUnit:
         elif opcode == Opcode.JNZ:
             if self.registers[a] != 0:
                 next_program_counter = value
+        elif opcode == Opcode.SWAP:
+            # Capítulo 6. Leer y escribir en la misma instrucción: entre las
+            # dos cosas no puede colarse una interrupción del reloj, porque el
+            # reloj solo interrumpe ENTRE instrucciones. Por eso es atómica.
+            old_value = self.read_virtual_word(self.registers[b])
+            self.write_virtual_word(self.registers[b], self.registers[a])
+            self.registers[a] = old_value
         elif opcode == Opcode.HALT:
             # En MinimOS el kernel es código Python y nunca ejecuta
             # instrucciones de la máquina, así que HALT solo sirve para

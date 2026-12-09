@@ -15,6 +15,7 @@ from minimos.machine import INSTRUCTION_SIZE
 from .syscalls_console import sys_print_number, sys_write
 from .syscalls_memory import sys_sbrk
 from .syscalls_process import sys_exec, sys_exit, sys_fork, sys_getpid, sys_wait
+from .syscalls_sync import sys_shared_page, sys_yield
 
 SYSCALL_EXIT = 0
 SYSCALL_PRINT_NUMBER = 1
@@ -24,6 +25,12 @@ SYSCALL_WAIT = 4
 SYSCALL_EXEC = 5
 SYSCALL_WRITE = 6
 SYSCALL_SBRK = 7
+SYSCALL_SHARED_PAGE = 8
+SYSCALL_YIELD = 9
+# Reservadas para el ejercicio "cámbialo" del capítulo 6: los cerrojos que
+# duermen. Las añade el propio ejercicio a la tabla.
+SYSCALL_LOCK_ACQUIRE = 10
+SYSCALL_LOCK_RELEASE = 11
 
 # número -> (nombre, función que la atiende)
 SYSCALL_TABLE = {
@@ -35,6 +42,8 @@ SYSCALL_TABLE = {
     SYSCALL_EXEC: ("exec", sys_exec),
     SYSCALL_WRITE: ("write", sys_write),
     SYSCALL_SBRK: ("sbrk", sys_sbrk),
+    SYSCALL_SHARED_PAGE: ("shared_page", sys_shared_page),
+    SYSCALL_YIELD: ("yield", sys_yield),
 }
 
 ERROR = 0xFFFF  # -1 en 16 bits

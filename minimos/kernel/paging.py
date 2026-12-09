@@ -18,15 +18,19 @@
 def resident_pages(kernel):
     """Qué página de qué proceso hay en cada marco: {marco: (proceso, página)}.
 
-    Solo cuenta las páginas de procesos que ya tienen su tabla puesta. Una
+    Solo cuenta las páginas de procesos que ya tienen su tabla puesta, y se
+    salta la página compartida del capítulo 6. Una
     tabla a medio construir (en mitad de un fork o un exec) no aparece, así
     que sus páginas no pueden ser víctimas mientras se construye.
     """
     owners = {}
     for process in kernel.process_table.live_processes():
         for virtual_page, entry in enumerate(process.page_table):
-            if entry is not None and entry.present:
-                owners[entry.frame] = (process, virtual_page)
+            if entry is None or not entry.present:
+                continue
+            if entry.frame == kernel.shared_frame:
+                continue  # Capítulo 6: la página compartida no sale al disco.
+            owners[entry.frame] = (process, virtual_page)
     return owners
 
 

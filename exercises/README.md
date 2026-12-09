@@ -29,6 +29,8 @@ pytest exercises/cap02_cambialo_prioridades
 | 4 | [Un fork que comparte en vez de copiar](cap04_rompelo_compartir/enunciado.md) | Rómpelo |
 | 5 | [Reemplazo LRU](cap05_cambialo_lru/enunciado.md) | Cámbialo |
 | 5 | [Olvidarse de la marca "escrita"](cap05_rompelo_sucia/enunciado.md) | Rómpelo |
+| 6 | [Cerrojos que duermen](cap06_cambialo_dormir/enunciado.md) | Cámbialo |
+| 6 | [Un cerrojo sin SWAP](cap06_rompelo_cerrojo/enunciado.md) | Rómpelo |
 
 Las soluciones están en [`_soluciones/`](_soluciones/). Inténtalo antes de
 mirarlas.

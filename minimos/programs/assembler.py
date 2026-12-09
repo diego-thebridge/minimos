@@ -49,6 +49,7 @@ OPERAND_FORMATS = {
     Opcode.JNZ: ["register", "value"],
     Opcode.SYSCALL: [],
     Opcode.HALT: [],
+    Opcode.SWAP: ["register", "address"],
 }
 
 

@@ -104,7 +104,8 @@ Su vida entera es este bucle:
 
 ![El ciclo de la CPU: leer, entender, hacer](figuras/ciclo-cpu.svg)
 
-Nuestra CPU entiende 13 instrucciones. Para seguir el libro basta con
+Nuestra CPU entiende 13 instrucciones (en el capítulo 6 llegará una más).
+Para seguir el libro basta con
 reconocerlas al verlas; si quieres la lista completa y cómo se escribe un
 programa, está en el [apéndice A](apendice-a-instrucciones.md).
 
@@ -189,7 +190,7 @@ Cada pieza de la máquina tiene su fichero en
 | Pieza | Fichero | Qué mirar |
 |-------|---------|-----------|
 | CPU | [`cpu.py`](../minimos/machine/cpu.py) | `CentralProcessingUnit.step`: el ciclo leer, entender, hacer |
-| Instrucciones | [`instructions.py`](../minimos/machine/instructions.py) | `Opcode`: las 13 instrucciones |
+| Instrucciones | [`instructions.py`](../minimos/machine/instructions.py) | `Opcode`: las instrucciones |
 | Memoria | [`memory.py`](../minimos/machine/memory.py) | `PhysicalMemory`: un `bytearray` |
 | MMU | [`mmu.py`](../minimos/machine/mmu.py) | `MemoryManagementUnit.translate` |
 | Reloj | [`clock.py`](../minimos/machine/clock.py) | `Clock.tick`: ¿toca interrumpir? |

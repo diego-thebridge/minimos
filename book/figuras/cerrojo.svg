@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" font-family="Helvetica, Arial, sans-serif">
+  <rect width="720" height="250" fill="#ffffff"/>
+  <text x="180" y="26" font-size="14" font-weight="bold" text-anchor="middle" fill="#7f1d1d">mirar y coger por separado</text>
+  <text x="540" y="26" font-size="14" font-weight="bold" text-anchor="middle" fill="#065f46">SWAP: mirar y coger de una vez</text>
+  <g font-size="12" font-family="Menlo, Consolas, monospace">
+    <rect x="30" y="40" width="300" height="130" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+    <text x="46" y="66" fill="#1e3a8a">padre: LOAD  → 0 (libre)</text>
+    <text x="46" y="88" fill="#1e3a8a">padre: JNZ   (no salta)</text>
+    <text x="46" y="112" fill="#db2777">─── reloj ───</text>
+    <text x="46" y="136" fill="#4c1d95">hijo:  LOAD  → 0 (¡libre!)</text>
+    <text x="46" y="158" fill="#4c1d95">hijo:  STORE 1 ... y entra</text>
+    <rect x="390" y="40" width="300" height="130" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+    <text x="406" y="66" fill="#1e3a8a">padre: SWAP  → 0, deja un 1</text>
+    <text x="406" y="88" fill="#1e3a8a">       (es suyo)</text>
+    <text x="406" y="112" fill="#db2777">─── reloj ───</text>
+    <text x="406" y="136" fill="#4c1d95">hijo:  SWAP  → 1, deja un 1</text>
+    <text x="406" y="158" fill="#4c1d95">       (cogido: espera)</text>
+  </g>
+  <text x="180" y="200" font-size="12" text-anchor="middle" fill="#7f1d1d">Cuando vuelva el padre, también hará STORE 1</text>
+  <text x="180" y="218" font-size="12" text-anchor="middle" fill="#7f1d1d">y entrará: los dos dentro a la vez.</text>
+  <text x="540" y="200" font-size="12" text-anchor="middle" fill="#065f46">El reloj no puede partir una instrucción:</text>
+  <text x="540" y="218" font-size="12" text-anchor="middle" fill="#065f46">solo uno ve el 0.</text>
+</svg>

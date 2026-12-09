@@ -66,6 +66,11 @@ def copy_memory(kernel, parent):
         for virtual_page, parent_entry in enumerate(parent.page_table):
             if parent_entry is None:
                 continue
+            if parent_entry.present and parent_entry.frame == kernel.shared_frame:
+                # Capítulo 6: la página compartida no se copia; el hijo ve el
+                # mismo marco que el padre.
+                page_table[virtual_page] = PageTableEntry(parent_entry.frame, writable=parent_entry.writable)
+                continue
             # Primero leemos la página del padre (de la RAM o, desde el
             # capítulo 5, del disco) y luego reservamos el marco del hijo:
             # reservar puede echar al disco justo esa página del padre.

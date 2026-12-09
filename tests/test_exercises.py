@@ -19,6 +19,8 @@ from exercises._soluciones import (
     cap04_rompelo_compartir as solution_share,
     cap05_cambialo_lru as solution_lru,
     cap05_rompelo_sucia as solution_dirty,
+    cap06_cambialo_dormir as solution_sleeplock,
+    cap06_rompelo_cerrojo as solution_lock,
 )
 from exercises.cap00_cambialo_multiplicar import checks as multiply_checks, programa as starter_multiply
 from exercises.cap00_rompelo_trampas import checks as traps_checks, programas as starter_traps
@@ -38,6 +40,9 @@ from exercises.cap04_rompelo_compartir import roto as starter_share
 from exercises.cap05_cambialo_lru import checks as lru_checks, lru as starter_lru
 from exercises.cap05_rompelo_sucia import checks as dirty_checks, respuestas as starter_dirty_answers
 from exercises.cap05_rompelo_sucia import roto as starter_dirty
+from exercises.cap06_cambialo_dormir import cerrojos as starter_sleeplock, checks as sleeplock_checks
+from exercises.cap06_rompelo_cerrojo import checks as lock_checks, respuestas as starter_lock_answers
+from exercises.cap06_rompelo_cerrojo import roto as starter_lock
 
 # (nombre, comprobación, argumentos con la solución, argumentos con el inicio)
 EXERCISE_CHECKS = [
@@ -76,6 +81,13 @@ EXERCISE_CHECKS = [
     ("sucia_rota", dirty_checks.check_is_broken, (solution_dirty,), (starter_dirty,)),
     ("sucia_respuesta", dirty_checks.check_answer,
      (solution_dirty, solution_dirty), (starter_dirty, starter_dirty_answers)),
+    ("dormir_contador", sleeplock_checks.check_counter_is_correct, (solution_sleeplock,), (starter_sleeplock,)),
+    ("dormir_duerme", sleeplock_checks.check_waiters_sleep, (solution_sleeplock,), (starter_sleeplock,)),
+    ("dormir_ajeno", sleeplock_checks.check_release_of_someone_else_lock,
+     (solution_sleeplock,), (starter_sleeplock,)),
+    ("cerrojo_roto", lock_checks.check_is_broken, (solution_lock,), (starter_lock,)),
+    ("cerrojo_respuesta", lock_checks.check_answer,
+     (solution_lock, solution_lock), (starter_lock, starter_lock_answers)),
 ]
 
 @pytest.mark.parametrize("name, check, solution_args, _starter_args", EXERCISE_CHECKS,

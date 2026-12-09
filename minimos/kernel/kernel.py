@@ -22,6 +22,7 @@ from .paging import evict_one_page, handle_page_fault, record_page_usage
 from .process import ProcessState, ProcessTable
 from .replacement import FifoPolicy
 from .scheduler import RoundRobinScheduler
+from .shared_memory import release_shared_page_if_unused
 from .syscalls import SYSCALL_TABLE, handle_system_call
 
 DEFAULT_QUANTUM = 10
@@ -50,6 +51,8 @@ class Kernel:
         # Capítulo 5: si hay área de intercambio, cuando faltan marcos el
         # kernel echa páginas al disco en vez de rendirse.
         self.swap = swap
+        # Capítulo 6: el marco de la página compartida, si alguien la ha pedido.
+        self.shared_frame = None
         self.replacement_policy = replacement_policy if replacement_policy is not None else FifoPolicy()
         if swap is not None:
             self.frame_allocator.policy = self.replacement_policy
@@ -155,6 +158,7 @@ class Kernel:
             self.frame_allocator.free_frame(frame_number)
         process.frames = []
         process.page_table = []
+        release_shared_page_if_unused(self)  # Capítulo 6.
         # Capítulo 5: también sus copias en el disco.
         for slot in process.swap_slots.values():
             self.swap.free_slot(slot)

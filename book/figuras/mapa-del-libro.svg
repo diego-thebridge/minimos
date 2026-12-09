@@ -24,8 +24,8 @@
   <text x="411" y="106" font-size="16" text-anchor="middle" fill="#831843" font-weight="bold">Concurrencia</text>
   <text x="411" y="124" font-size="12" text-anchor="middle" fill="#831843">que hacer cosas a la</text>
   <text x="411" y="139" font-size="12" text-anchor="middle" fill="#831843">vez no lo estropee</text>
-  <rect x="350" y="160" width="122" height="44" rx="6" fill="#ffffff" stroke="#f9a8d4" stroke-dasharray="4 3"/>
-  <text x="411" y="178" font-size="13" text-anchor="middle" fill="#111827">6 · Locks y</text>
+  <rect x="350" y="160" width="122" height="44" rx="6" fill="#fce7f3"/>
+  <text x="411" y="178" font-size="13" text-anchor="middle" fill="#111827">6 · Cerrojos y</text>
   <text x="411" y="195" font-size="13" text-anchor="middle" fill="#111827">carreras</text>
 
   <!-- Persistencia -->

@@ -7,7 +7,8 @@
 
 ## El juego de instrucciones
 
-Nuestra CPU entiende 13 instrucciones, definidas en la clase `Opcode` de
+Nuestra CPU entiende 14 instrucciones (la última, `SWAP`, llega en el
+capítulo 6), definidas en la clase `Opcode` de
 [`minimos/machine/instructions.py`](../minimos/machine/instructions.py).
 
 | Instrucción | Qué hace |
@@ -23,6 +24,7 @@ Nuestra CPU entiende 13 instrucciones, definidas en la clase `Opcode` de
 | `SYSCALL` | llamada al sistema (provoca una trampa) |
 | `HALT` | apaga la CPU (prohibida en modo usuario) |
 | `NOP` | no hace nada |
+| `SWAP r1, [r2]` | intercambia r1 con la memoria en la dirección r2, de una vez (capítulo 6) |
 
 Hay cuatro registros, `r0` a `r3`, de 16 bits cada uno: guardan números del 0
 al 65535. Si una suma se pasa, da la vuelta (65535 + 1 = 0). Por eso
@@ -99,3 +101,7 @@ en `r0`; 65535 (−1 en 16 bits) significa error. La tabla está en
 | 5 | `exec` | `r1`: dirección del texto "programa argumentos", acabado en 0 | no vuelve si va bien | 3 |
 | 6 | `write` | `r1`: descriptor, `r2`: dirección, `r3`: longitud | bytes escritos | 3 |
 | 7 | `sbrk` | `r1`: cuántos bytes más | dónde empieza el trozo nuevo | 4 |
+| 8 | `shared_page` | — | 0xF000, donde queda la página compartida | 6 |
+| 9 | `yield` | — | 0, cuando le vuelve a tocar la CPU | 6 |
+| 10 | `lock_acquire` | `r1`: número de cerrojo | 0 (ejercicio del capítulo 6) | 6 |
+| 11 | `lock_release` | `r1`: número de cerrojo | 0, o −1 si no era suyo (ejercicio) | 6 |

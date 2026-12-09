@@ -34,6 +34,8 @@ class Opcode(IntEnum):
     JNZ = 10     # JNZ ra, destino     ->  salta si ra != 0
     SYSCALL = 11 # Pide un servicio al kernel (provoca una trampa).
     HALT = 12    # Apaga la CPU. Solo se permite en modo kernel.
+    SWAP = 13    # SWAP ra, [rb]       ->  intercambia ra y memoria[rb], de una vez
+                 # (capítulo 6: book/06-concurrencia.md).
 
 
 # Instrucciones que un programa de usuario no puede ejecutar.
