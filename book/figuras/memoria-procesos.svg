@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" font-family="Helvetica, Arial, sans-serif">
+  <rect width="700" height="300" fill="#ffffff"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+  <text x="100" y="26" font-size="14" text-anchor="middle" font-weight="bold" fill="#1e3a8a">Lo que ve A</text>
+  <text x="100" y="186" font-size="14" text-anchor="middle" font-weight="bold" fill="#831843">Lo que ve B</text>
+  <text x="560" y="26" font-size="14" text-anchor="middle" font-weight="bold" fill="#111827">RAM de verdad (marcos)</text>
+  <g font-size="12">
+    <rect x="30" y="36" width="140" height="44" fill="#dbeafe" stroke="#3b82f6"/><text x="40" y="62" fill="#1e3a8a">página 0 · código</text>
+    <rect x="30" y="80" width="140" height="44" fill="#eff6ff" stroke="#3b82f6"/><text x="40" y="106" fill="#1e3a8a">página 1 · datos</text>
+    <text x="24" y="50" font-size="10" fill="#6b7280" text-anchor="end">0</text>
+    <rect x="30" y="196" width="140" height="44" fill="#fce7f3" stroke="#db2777"/><text x="40" y="222" fill="#831843">página 0 · código</text>
+    <rect x="30" y="240" width="140" height="44" fill="#fdf2f8" stroke="#db2777"/><text x="40" y="266" fill="#831843">página 1 · datos</text>
+    <text x="24" y="210" font-size="10" fill="#6b7280" text-anchor="end">0</text>
+
+    <rect x="490" y="36" width="140" height="40" fill="#dbeafe" stroke="#3b82f6"/><text x="500" y="60" fill="#1e3a8a">marco 0 · A</text>
+    <rect x="490" y="76" width="140" height="40" fill="#eff6ff" stroke="#3b82f6"/><text x="500" y="100" fill="#1e3a8a">marco 1 · A</text>
+    <rect x="490" y="116" width="140" height="40" fill="#fce7f3" stroke="#db2777"/><text x="500" y="140" fill="#831843">marco 2 · B</text>
+    <rect x="490" y="156" width="140" height="40" fill="#fdf2f8" stroke="#db2777"/><text x="500" y="180" fill="#831843">marco 3 · B</text>
+    <rect x="490" y="196" width="140" height="40" fill="#ffffff" stroke="#d1d5db"/><text x="500" y="220" fill="#9ca3af">marco 4 · libre</text>
+    <rect x="490" y="236" width="140" height="40" fill="#ffffff" stroke="#d1d5db"/><text x="500" y="260" fill="#9ca3af">…</text>
+  </g>
+  <g stroke-width="2" fill="none" marker-end="url(#a)">
+    <path d="M172,58 C320,58 340,56 486,56" stroke="#3b82f6"/>
+    <path d="M172,102 C320,102 340,96 486,96" stroke="#3b82f6"/>
+    <path d="M172,218 C320,218 340,136 486,136" stroke="#db2777"/>
+    <path d="M172,262 C320,262 340,176 486,176" stroke="#db2777"/>
+  </g>
+  <rect x="196" y="134" width="130" height="40" rx="8" fill="#ede9fe" stroke="#7c3aed"/>
+  <text x="261" y="152" font-size="12" text-anchor="middle" fill="#4c1d95">tablas de páginas</text>
+  <text x="261" y="167" font-size="11" text-anchor="middle" fill="#4c1d95">(las usa la MMU)</text>
+</svg>

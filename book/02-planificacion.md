@@ -38,6 +38,11 @@ Y si el primero tiene un bucle infinito, esperan para siempre.
 2. Cada uno usa la CPU como mucho durante un **quantum**, un intervalo fijo.
    Cuando se le acaba, vuelve al **final** de la cola y entra el siguiente.
 
+![Round-robin: el proceso que agota su quantum vuelve al final de la cola](figuras/cola-round-robin.svg)
+
+Es la cola de la ventanilla con una regla extra: cada uno solo puede hacer un
+trámite. Si tiene más, vuelve a ponerse al final.
+
 El quantum lo impone el reloj del capítulo 0: el kernel lo programa para que
 interrumpa cada `quantum` instrucciones. A esto se le llama **planificación
 expropiativa**: el kernel le quita la CPU a un proceso aunque este no quiera
@@ -126,8 +131,16 @@ la CPU.
 python -m minimos run 2
 ```
 
-Cada fila del diagrama es un proceso y cada columna, un par de
-instrucciones. Un `█` significa que la CPU era de ese proceso.
+La demo dibuja en la terminal un **diagrama de Gantt**: cada fila es un
+proceso y cada columna, un par de instrucciones. Un `█` significa que la CPU
+era de ese proceso.
+
+```
+     largo │████········████········████····████····████····██████████████│
+     corto │····████········████········██································│
+     medio │········████········████·····███····████····████··············│
+            0                                                          123
+```
 
 Qué observar con el quantum por defecto, 8:
 
@@ -145,8 +158,15 @@ python -m minimos run 2 --quantum 1000
 python -m minimos run 2 --quantum 3
 ```
 
-Con 1000, el reloj no llega a interrumpir: es "primero en llegar". Los
-números de las tres ejecuciones dicen mucho:
+Con 1000, el reloj no llega a interrumpir: es "primero en llegar". Puestas
+una encima de otra, las tres ejecuciones se ven así:
+
+![Diagramas de Gantt con quantum 1000, 8 y 3](figuras/gantt-quantum.svg)
+
+Esta figura no está dibujada a mano: la genera
+[`book/figuras/generar_gantt.py`](figuras/generar_gantt.py) ejecutando el
+simulador, así que siempre coincide con lo que hace el código. Los números
+dicen mucho:
 
 | quantum | largo termina | corto termina | medio termina | cambios de contexto | corto empieza |
 |---------|---------------|---------------|---------------|---------------------|---------------|

@@ -34,14 +34,7 @@ xv6) tiene un tamaño fijo.
 
 Un proceso pasa por varios estados a lo largo de su vida:
 
-```
-          spawn              el planificador lo elige
-  (libre) ─────▶ listo ──────────────────────────────▶ ejecutando
-                   ▲                                      │   │
-                   └──────── se le acaba el turno ────────┘   │ exit, o hace
-                                                              ▼ algo prohibido
-                                                          terminado
-```
+![Estados de un proceso: libre, listo, ejecutando y terminado](figuras/estados-proceso.svg)
 
 Solo un proceso puede estar *ejecutando* a la vez, porque solo hay una CPU.
 Los *listos* esperan en una cola su turno. Los *terminados* ya no ejecutan,
@@ -58,6 +51,13 @@ kernel aparta al proceso A para dar la CPU al proceso B, tiene que:
    ficha de B, y decirle a la MMU que use la memoria de B.
 3. Volver a modo usuario. La CPU sigue por el pc que acaba de cargar, así
    que B continúa justo donde lo dejó.
+
+![Cambio de contexto: guardar la CPU en la ficha de A y cargar la de B](figuras/cambio-de-contexto.svg)
+
+Es como compartir un escritorio por turnos: antes de irte, guardas tus
+papeles en tu carpeta; el siguiente saca los suyos de la suya. Si alguien se
+olvida de guardar, el siguiente se encuentra papeles ajenos encima de la
+mesa.
 
 Si el paso 1 o el 2 se hacen mal, los procesos se pisan unos a otros: A
 continúa con los registros de B y calcula disparates. El ejercicio "rómpelo"
@@ -97,8 +97,13 @@ RAM con el `FrameAllocator` de
 [`minimos/kernel/frame_allocator.py`](../minimos/kernel/frame_allocator.py),
 copia el código en ellos y construye la **tabla de páginas** del proceso.
 Gracias a ella, todos los procesos ven su código empezando en la dirección
-virtual 0, aunque en la RAM estén en marcos distintos. Por ahora basta con
-esa idea; el capítulo 4 explica las tablas de páginas a fondo.
+virtual 0, aunque en la RAM estén en marcos distintos:
+
+![Dos procesos ven su memoria empezando en 0, pero ocupan marcos distintos de la RAM](figuras/memoria-procesos.svg)
+
+Así quedan exactamente los dos contadores de la demo: cada uno ocupa dos
+páginas, una para el código y otra para datos. Por ahora basta con esa idea;
+el capítulo 4 explica las tablas de páginas a fondo.
 
 Un proceso recién creado tiene todos los registros a 0 y el pc en 0, donde el
 cargador ha puesto su primera instrucción.
@@ -157,6 +162,15 @@ faltan, en `r3`.
 
 En cada cambio de contexto la demo enseña la tabla de procesos. El `▶` marca
 al que tiene la CPU; los demás muestran los registros guardados en su ficha.
+
+Este es el primer cambio de contexto de la salida:
+
+```
+Cambio de contexto: sale A, entra B.
+  pid  nombre     estado        pc   registros guardados
+    1  A          listo         28   r0=    1  r1=    1  r2=    2  r3=    3
+▶   2  B          ejecutando     0   r0=    0  r1=    0  r2=    0  r3=    0
+```
 
 Qué observar:
 

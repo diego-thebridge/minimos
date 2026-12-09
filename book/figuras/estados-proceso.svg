@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 230" font-family="Helvetica, Arial, sans-serif">
+  <rect width="700" height="230" fill="#ffffff"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+  <g text-anchor="middle" font-size="16" font-weight="bold">
+    <rect x="16" y="70" width="110" height="50" rx="25" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="71" y="101" fill="#6b7280">libre</text>
+    <rect x="200" y="70" width="120" height="50" rx="25" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+    <text x="260" y="101" fill="#1e3a8a">listo</text>
+    <rect x="420" y="70" width="140" height="50" rx="25" fill="#3b82f6" stroke="#1d4ed8" stroke-width="2"/>
+    <text x="490" y="101" fill="#ffffff">ejecutando</text>
+    <rect x="560" y="170" width="130" height="50" rx="25" fill="#e5e7eb" stroke="#4b5563" stroke-width="2"/>
+    <text x="625" y="201" fill="#374151">terminado</text>
+  </g>
+  <g stroke="#475569" stroke-width="2" fill="none" marker-end="url(#a)">
+    <line x1="128" y1="95" x2="196" y2="95"/>
+    <path d="M300,68 C340,20 400,20 440,66"/>
+    <path d="M440,124 C400,168 340,168 300,124"/>
+    <path d="M540,124 C560,150 580,160 600,168"/>
+  </g>
+  <g font-size="12" fill="#374151" text-anchor="middle">
+    <text x="162" y="86">spawn</text>
+    <text x="370" y="24">el planificador lo elige</text>
+    <text x="370" y="176">se le acaba el turno (reloj)</text>
+    <text x="520" y="166" text-anchor="end">exit, o hace</text>
+    <text x="520" y="181" text-anchor="end">algo prohibido</text>
+  </g>
+  <text x="490" y="140" font-size="11" text-anchor="middle" fill="#1d4ed8">solo uno a la vez</text>
+</svg>

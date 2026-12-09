@@ -1,194 +1,234 @@
-# Capítulo 0 · La máquina
+# Capítulo 0 · Qué es un sistema operativo
 
-> **Código de este capítulo:** [`minimos/machine/`](../minimos/machine/)
 > **Demo:** `python -m minimos run 0`
-> **Lectura complementaria:** OSTEP, capítulos 2 ("Introduction") y 6 ("Limited Direct Execution").
+> **Código de este capítulo:** [`minimos/machine/`](../minimos/machine/)
+> **Lectura complementaria:** OSTEP, capítulo 2 ("Introduction to Operating Systems").
+
+Este capítulo es la puerta de entrada. Explica qué es un sistema operativo,
+qué problemas resuelve y cómo está montado este libro. Después presenta la
+máquina simulada sobre la que vamos a construir el nuestro. No hace falta
+saber nada de sistemas operativos para seguirlo, solo un poco de Python.
 
 ## La idea
 
-Antes de hablar de sistemas operativos hay que saber sobre qué trabajan. Un
-sistema operativo no es magia: es un programa más, que corre en el mismo
-ordenador que tus programas. Lo que lo hace especial es que el hardware le da
-unos privilegios que los demás programas no tienen.
+### Un programa que manda sobre los demás
 
-Nuestro ordenador simulado tiene cinco piezas.
+Ahora mismo, en tu ordenador, hay decenas de programas abiertos: el
+navegador, la música, el editor, el correo... Todos usan la misma CPU, la
+misma memoria y el mismo disco. Y aun así no se pisan. El navegador no borra
+los ficheros del editor, la música no se corta porque el correo esté
+descargando, y si un programa se cuelga, los demás siguen.
 
-**La CPU** ejecuta instrucciones, una detrás de otra. Tiene unos pocos
-registros (cajitas donde guarda números mientras trabaja) y un **contador de
-programa** (pc), que dice en qué dirección de memoria está la siguiente
-instrucción. Su vida entera es un bucle de tres pasos: leer la instrucción a
-la que apunta el pc, entender qué pide y hacerlo.
+Eso no pasa solo. Detrás hay un programa especial que hace de árbitro: el
+**sistema operativo**. Su parte central, la que siempre está en marcha, se
+llama **kernel** (núcleo).
 
-**La memoria (RAM)** es una fila muy larga de bytes, numerados desde 0. Ese
-número es la **dirección** de cada byte. En la RAM conviven el código de los
-programas y sus datos; la CPU no distingue unos de otros, solo sigue al pc.
+![Los programas no tocan el hardware directamente: el sistema operativo hace de intermediario](figuras/capas.svg)
 
-**El reloj** interrumpe a la CPU cada cierto tiempo. Da igual lo que esté
-haciendo el programa: cuando llega la interrupción, la CPU deja lo que hace y
-salta al sistema operativo. Esto parece un detalle, pero es la pieza que
-permite al sistema operativo mandar. Sin reloj, un programa con un bucle
-infinito se quedaría con la CPU para siempre.
+Una forma de imaginarlo es como el conserje de un edificio de oficinas. Los
+programas son las empresas inquilinas. Ninguna tiene llave de la sala de
+máquinas: si necesitan algo (más espacio, usar la sala de reuniones, guardar
+algo en el archivo), se lo piden al conserje. El conserje reparte lo que hay,
+decide quién va primero y se asegura de que nadie entre en la oficina de
+otro.
 
-**La MMU** (unidad de gestión de memoria) se pone entre la CPU y la RAM y
-traduce direcciones. El programa usa direcciones "virtuales" y la MMU las
+### Las tres grandes tareas
+
+El libro *Operating Systems: Three Easy Pieces* (OSTEP), que nos sirve de
+guía, resume el trabajo de un sistema operativo en tres ideas. Cada una
+ocupa unos cuantos capítulos de este libro:
+
+![Mapa del libro: virtualizar, concurrencia y persistencia](figuras/mapa-del-libro.svg)
+
+1. **Virtualizar.** Hay una sola CPU y una sola memoria, pero cada programa
+   cree que las tiene para él solo. El sistema operativo reparte la CPU por
+   turnos tan cortos que no se notan (capítulos 1 a 3) y da a cada programa
+   una memoria propia que en realidad es un trocito de la de verdad
+   (capítulos 4 y 5).
+2. **Concurrencia.** Cuando varias cosas pasan a la vez, pueden estropearse
+   unas a otras de formas muy difíciles de ver. El capítulo 6 enseña el
+   problema y cómo se evita.
+3. **Persistencia.** La memoria se borra al apagar el ordenador; el disco no.
+   El sistema de ficheros (capítulo 7) organiza el disco para que los datos
+   sobrevivan.
+
+El capítulo 8 lo junta todo en una **shell**, el programa donde escribes
+órdenes y el sistema las ejecuta.
+
+### Cómo está hecho este libro
+
+Aprender con un sistema operativo real es duro: está escrito en C, habla
+directamente con el hardware y no se deja observar con calma. Por eso aquí
+trabajamos en dos capas.
+
+- **Capa 1, MinimOS.** Un ordenador entero simulado en Python, con su
+  sistema operativo. Es pequeño, se lee de un tirón y se puede parar,
+  inspeccionar y romper. Todo lo que pasa en él es reproducible.
+- **Capa 2, xv6.** Un sistema operativo real y didáctico del MIT, escrito en
+  C. No lo construimos, pero al final de cada capítulo el apartado
+  **"En un SO real…"** cuenta cómo resuelve xv6 lo mismo y enlaza a su código.
+
+Cada capítulo sigue el mismo orden:
+
+| Apartado | Qué encontrarás |
+|----------|-----------------|
+| **La idea** | El problema y su solución, explicados sin código. |
+| **Recorrido por el código** | Dónde está cada cosa en MinimOS, por fichero y nombre de función. |
+| **Ejecútalo** | Una demo de un solo comando y qué mirar en ella. |
+| **En un SO real…** | Qué hace el hardware de verdad y dónde está en xv6. |
+| **Ejercicios** | Uno para cambiar algo y otro para romperlo a propósito. |
+
+Para ejecutar las demos solo necesitas Python 3.12 o posterior. Desde la
+carpeta del proyecto:
+
+```
+python -m minimos list       # qué capítulos tienen demo
+python -m minimos run 0      # la de este capítulo
+```
+
+### La máquina
+
+Antes de construir un sistema operativo hay que conocer la máquina sobre la
+que va a correr. La nuestra tiene cinco piezas:
+
+![La máquina simulada: CPU, reloj, MMU, RAM y disco](figuras/la-maquina.svg)
+
+#### La CPU
+
+La CPU es la que trabaja: ejecuta **instrucciones**, órdenes muy simples
+como "suma estos dos números" o "salta a tal sitio". Guarda los números con
+los que está trabajando en cuatro **registros** (`r0` a `r3`) y lleva la
+cuenta de por dónde va en el **contador de programa** (pc).
+
+Su vida entera es este bucle:
+
+![El ciclo de la CPU: leer, entender, hacer](figuras/ciclo-cpu.svg)
+
+Nuestra CPU entiende 13 instrucciones. Para seguir el libro basta con
+reconocerlas al verlas; si quieres la lista completa y cómo se escribe un
+programa, está en el [apéndice A](apendice-a-instrucciones.md).
+
+#### La memoria
+
+La memoria (RAM) es una fila muy larga de bytes, numerados desde 0. Ese
+número es la **dirección** de cada byte. En la memoria conviven el código de
+los programas y sus datos, mezclados. La CPU no distingue unos de otros: lee
+como instrucción lo que haya donde apunte el pc.
+
+#### La MMU
+
+La MMU (unidad de gestión de memoria) se pone entre la CPU y la RAM y
+**traduce direcciones**. El programa usa direcciones "virtuales" y la MMU las
 convierte en direcciones "físicas" de la RAM, siguiendo una tabla que prepara
-el sistema operativo. Gracias a eso cada programa puede creer que su memoria
+el sistema operativo. Gracias a ella cada programa cree que su memoria
 empieza en la dirección 0, aunque en la RAM esté en otro sitio. En este
-capítulo apenas la usamos; el capítulo 4 está dedicado a ella.
+capítulo casi no la usamos; el capítulo 4 está dedicado a ella.
 
-**El disco** guarda datos aunque se apague la máquina. Se lee y se escribe
-por bloques de tamaño fijo, nunca byte a byte. Lo usaremos en el capítulo 7.
+#### El reloj
 
-### Modo usuario y modo kernel
+El reloj interrumpe a la CPU cada cierto tiempo. Da igual lo que esté
+haciendo el programa: cuando llega la interrupción, la CPU deja lo que hace y
+salta al sistema operativo. Parece un detalle, pero es la pieza que permite
+al sistema operativo mandar. Sin reloj, un programa con un bucle infinito se
+quedaría con la CPU para siempre.
 
-La CPU tiene un **bit de modo**. En **modo kernel** puede hacerlo todo. En
-**modo usuario** hay cosas prohibidas: por ejemplo, la instrucción `HALT`, que
-apaga la CPU. Si un programa en modo usuario intenta algo prohibido, la CPU no
-lo hace: salta una **trampa**.
+#### El disco
 
-Una trampa es el mecanismo por el que la CPU deja de ejecutar el programa,
-cambia a modo kernel y le pasa el control al sistema operativo. Hay tres
-motivos para que salte:
+El disco guarda datos aunque se apague la máquina. Se lee y se escribe por
+**bloques** de tamaño fijo, nunca byte a byte. Lo usaremos en el capítulo 7.
 
-1. **Una interrupción**: algo de fuera del programa pide atención. En nuestra
-   máquina, el reloj.
+### Trampas e interrupciones
+
+Volvamos al conserje. Si cualquier programa pudiera hacer lo que quisiera
+con el hardware, el conserje no serviría de nada. Por eso la CPU tiene un
+**bit de modo**:
+
+- En **modo kernel** se puede hacer todo. Es el modo del sistema operativo.
+- En **modo usuario** hay cosas prohibidas, como la instrucción `HALT`, que
+  apaga la CPU. Es el modo de los programas normales.
+
+¿Y cómo pasa el control del programa al sistema operativo? Con una
+**trampa**: la CPU deja de ejecutar el programa, cambia a modo kernel y salta
+al código del sistema operativo. Hay tres motivos para que salte una:
+
+1. **Una interrupción**: algo de fuera pide atención. En nuestra máquina, el
+   reloj.
 2. **Una llamada al sistema**: el programa pide un servicio a propósito, con
-   la instrucción `SYSCALL`.
+   la instrucción `SYSCALL`. Es el "por favor, conserje".
 3. **Una excepción**: el programa ha hecho algo que no puede hacer, como
-   ejecutar una instrucción prohibida o usar una dirección que no tiene
-   traducción.
+   ejecutar una instrucción prohibida o usar una dirección que no existe.
 
-Las tres terminan igual: CPU en modo kernel y el sistema operativo al mando.
-Este es el truco central de todo el libro. **El programa de usuario corre
+![Una trampa: el programa se detiene, decide el kernel y luego sigue un programa](figuras/trampa.svg)
+
+Las tres acaban igual: CPU en modo kernel y el sistema operativo al mando.
+Cuando termina, el sistema operativo vuelve a modo usuario y deja seguir a un
+programa, que no tiene por qué ser el mismo.
+
+Este es el truco central de todo el libro. **Los programas corren
 directamente en la CPU, a toda velocidad, pero el hardware garantiza que el
 sistema operativo recupera el control cuando hace falta.** OSTEP lo llama
 *limited direct execution*: ejecución directa, pero limitada.
 
 ### Determinismo
 
-Un sistema operativo real es difícil de estudiar porque nunca hace lo mismo
-dos veces: las interrupciones llegan en momentos que dependen de la
-temperatura del procesador, de la red o del ratón. En MinimOS, el reloj no
-mira la hora: cuenta instrucciones. Si queremos algo de variación, sale de un
-generador aleatorio con **semilla**. La misma semilla produce siempre la misma
-ejecución, instrucción por instrucción. Eso nos permitirá, en el capítulo 6,
-repetir una condición de carrera tantas veces como queramos.
+Un sistema operativo real nunca hace lo mismo dos veces: las interrupciones
+llegan en momentos que dependen del ratón, de la red o de la temperatura del
+procesador. Eso hace que algunos errores aparezcan una vez de cada mil.
+
+En MinimOS el reloj no mira la hora: cuenta instrucciones. Si queremos algo
+de variación, sale de un generador aleatorio con **semilla**, y la misma
+semilla produce siempre la misma ejecución, instrucción por instrucción. En
+el capítulo 6 eso nos permitirá repetir un error de concurrencia tantas veces
+como queramos, algo casi imposible en un ordenador de verdad.
 
 ## Recorrido por el código
 
-### El juego de instrucciones
+Cada pieza de la máquina tiene su fichero en
+[`minimos/machine/`](../minimos/machine/):
 
-Nuestra CPU entiende 13 instrucciones, definidas en la clase `Opcode` de
-[`minimos/machine/instructions.py`](../minimos/machine/instructions.py).
-Todas ocupan 4 bytes: el primero dice qué instrucción es y los otros tres
-llevan los operandos. Las funciones `encode_instruction` y
-`decode_instruction` del mismo fichero pasan de instrucción a bytes y al
-revés.
+| Pieza | Fichero | Qué mirar |
+|-------|---------|-----------|
+| CPU | [`cpu.py`](../minimos/machine/cpu.py) | `CentralProcessingUnit.step`: el ciclo leer, entender, hacer |
+| Instrucciones | [`instructions.py`](../minimos/machine/instructions.py) | `Opcode`: las 13 instrucciones |
+| Memoria | [`memory.py`](../minimos/machine/memory.py) | `PhysicalMemory`: un `bytearray` |
+| MMU | [`mmu.py`](../minimos/machine/mmu.py) | `MemoryManagementUnit.translate` |
+| Reloj | [`clock.py`](../minimos/machine/clock.py) | `Clock.tick`: ¿toca interrumpir? |
+| Disco | [`disk.py`](../minimos/machine/disk.py) | `Disk.read_block` y `Disk.write_block` |
+| Trampas | [`traps.py`](../minimos/machine/traps.py) | `TrapKind`: los motivos de una trampa |
+| Todo junto | [`machine.py`](../minimos/machine/machine.py) | `Machine.step` y `Machine.run` |
 
-| Instrucción | Qué hace |
-|-------------|----------|
-| `LOADI r1, 5` | r1 = 5 |
-| `LOAD r1, [r2]` | r1 = lo que hay en memoria en la dirección r2 |
-| `STORE r1, [r2]` | guarda r1 en memoria, en la dirección r2 |
-| `MOV r1, r2` | r1 = r2 |
-| `ADD r1, r2` / `SUB r1, r2` | r1 = r1 + r2 / r1 = r1 − r2 |
-| `ADDI r1, -1` | r1 = r1 + (−1) |
-| `JMP destino` | salta a destino |
-| `JZ r1, destino` / `JNZ r1, destino` | salta si r1 es / no es 0 |
-| `SYSCALL` | llamada al sistema (trampa) |
-| `HALT` | apaga la CPU (prohibida en modo usuario) |
-| `NOP` | no hace nada |
+Merece la pena leer `CentralProcessingUnit.step` entero, porque es corto y
+es exactamente el dibujo del ciclo: `fetch_and_decode` lee y entiende, y
+`execute` hace. Antes de ejecutar comprueba dos cosas, y si alguna se cumple
+devuelve una trampa en vez de ejecutar: que la instrucción no esté prohibida
+en el modo actual, y que no sea `SYSCALL`. Cuando salta una trampa, el pc se
+queda apuntando a la instrucción que la provocó.
 
-Hay cuatro registros, `r0` a `r3`, de 16 bits cada uno: guardan números del 0
-al 65535. Si una suma se pasa, da la vuelta (65535 + 1 = 0). Por eso
-`ADDI r1, -1` funciona: −1 se guarda como 65535, y sumar 65535 es lo mismo
-que restar 1.
+Fíjate también en que **todo** acceso a memoria de la CPU pasa por
+`read_virtual_byte` y `write_virtual_byte`, que piden la traducción a la
+MMU. La CPU nunca toca la RAM con una dirección sin traducir.
 
-### Escribir programas
-
-Escribir bytes a mano sería un tormento, así que hay un ensamblador:
-`assemble` en [`minimos/programs/assembler.py`](../minimos/programs/assembler.py)
-convierte texto en bytes. Permite comentarios con `;` y **etiquetas**,
-nombres para direcciones a las que luego se salta. Este es el programa de la
-demo, de [`minimos/programs/sum_numbers.py`](../minimos/programs/sum_numbers.py):
-
-```
-    LOADI r1, 5            ; r1 = n, el número que vamos a sumar
-    LOADI r2, 0            ; r2 = total acumulado
-bucle:
-    ADD r2, r1             ; total = total + r1
-    ADDI r1, -1            ; r1 = r1 - 1
-    JNZ r1, bucle          ; mientras r1 no sea 0, repetimos
-    LOADI r3, 128          ; r3 = dirección donde guardar el total
-    STORE r2, [r3]         ; memoria[r3] = total
-    HALT                   ; prohibido en modo usuario: trampa
-```
-
-### La CPU
-
-La clase `CentralProcessingUnit` de
-[`minimos/machine/cpu.py`](../minimos/machine/cpu.py) guarda los registros,
-el pc y el modo. Su método `step` es el ciclo de instrucción completo:
-
-1. `fetch_and_decode` lee 4 bytes a partir del pc y los decodifica.
-2. Si la instrucción está prohibida en el modo actual, devuelve una trampa de
-   instrucción ilegal sin ejecutarla.
-3. Si es `SYSCALL`, devuelve una trampa de llamada al sistema.
-4. Si no, `execute` aplica su efecto y avanza el pc.
-
-Fíjate en que **todo** acceso a memoria pasa por `read_virtual_byte` y
-`write_virtual_byte`, que piden la traducción a la MMU. La CPU nunca toca la
-RAM con una dirección sin traducir.
-
-Cuando salta una trampa, el pc se queda apuntando a la instrucción que la
-provocó. En una llamada al sistema, eso significa que apunta a la propia
-`SYSCALL`. Avanzar a la siguiente es trabajo del sistema operativo; lo veremos
-en el capítulo 1.
-
-### La memoria, la MMU, el reloj y el disco
-
-- `PhysicalMemory` en [`minimos/machine/memory.py`](../minimos/machine/memory.py)
-  es un `bytearray` con métodos para leer y escribir.
-- `MemoryManagementUnit.translate` en
-  [`minimos/machine/mmu.py`](../minimos/machine/mmu.py) parte la dirección en
-  número de página y desplazamiento, busca la página en la tabla y, si no la
-  encuentra, lanza `PageFault`. Si no hay tabla, deja la dirección tal cual.
-- `Clock.tick` en [`minimos/machine/clock.py`](../minimos/machine/clock.py)
-  se llama tras cada instrucción y dice si toca interrumpir. Si tiene
-  variación (`jitter`), la saca de un `random.Random` creado con la semilla.
-- `Disk` en [`minimos/machine/disk.py`](../minimos/machine/disk.py) es un
-  fichero del ordenador anfitrión dividido en bloques de 256 bytes.
-
-Los tipos de trampa están en `TrapKind`, en
-[`minimos/machine/traps.py`](../minimos/machine/traps.py).
-
-### La máquina completa y la frontera con el kernel
+### La máquina completa
 
 La clase `Machine` de [`minimos/machine/machine.py`](../minimos/machine/machine.py)
-junta las piezas. Es la **única puerta** del sistema operativo al hardware:
-el kernel solo usa sus métodos públicos, como `read_context`,
+junta las piezas y es la **única puerta** del sistema operativo al hardware.
+El kernel solo puede usar sus métodos públicos: `read_context`,
 `write_context`, `set_page_table`, `write_physical`, `set_timer_interval`,
-`return_to_user` y `halt`. Todos ellos comprueban que la CPU está en modo
-kernel; si un programa de usuario pudiera llamarlos, el modo kernel no
-serviría de nada.
+`return_to_user`, `halt` y algunos más. Todos comprueban que la CPU está en
+modo kernel; si un programa de usuario pudiera llamarlos, el modo kernel no
+serviría de nada. El test
+[`tests/test_kernel_machine_boundary.py`](../tests/test_kernel_machine_boundary.py)
+vigila que el kernel no se salte esta puerta.
 
-El test [`tests/test_kernel_machine_boundary.py`](../tests/test_kernel_machine_boundary.py)
-vigila esta frontera: falla si algún fichero de `minimos/kernel/` importa
-piezas internas de la máquina o toca atributos privados.
-
-Hay una diferencia con un ordenador real que conviene tener clara desde ya.
-En una máquina de verdad, el sistema operativo también son instrucciones que
+Una diferencia con un ordenador real conviene tenerla clara desde ya. En una
+máquina de verdad, el sistema operativo también son instrucciones que
 ejecuta la CPU. En MinimOS el kernel está escrito en Python. Cuando salta una
-trampa, `Machine._deliver_trap` pone la CPU en modo kernel y llama a una
-función Python del kernel, el **manejador de trampas**. Mientras esa función
-trabaja, la CPU simulada está quieta. Cuando termina, el kernel llama a
-`return_to_user()` y la CPU sigue ejecutando instrucciones de usuario. Lo que
-se pierde con este atajo es poco (no veremos al kernel ejecutarse instrucción
-a instrucción) y lo que se gana es mucho: el kernel se lee como Python normal.
-
-El bucle principal es `Machine.step`: ejecuta una instrucción, avisa al reloj
-y, si salta una trampa, la entrega al manejador. `Machine.run` repite `step`
-hasta que el kernel apaga la máquina.
+trampa, la máquina pone la CPU en modo kernel y llama a una función Python
+del kernel, el **manejador de trampas**. Mientras esa función trabaja, la
+CPU simulada está quieta. Cuando termina, el kernel llama a
+`return_to_user()` y la CPU sigue con instrucciones de usuario. Perdemos poco
+(no veremos al kernel ejecutarse instrucción a instrucción) y ganamos mucho:
+el kernel se lee como Python normal.
 
 ## Ejecútalo
 
@@ -196,19 +236,43 @@ hasta que el kernel apaga la máquina.
 python -m minimos run 0
 ```
 
-La demo carga el programa de la suma en la RAM, baja a modo usuario y lo
-ejecuta instrucción a instrucción. Cada línea enseña la instrucción y el
-estado de la CPU justo después. Como no hay sistema operativo, el manejador
-de trampas es una función mínima escrita en la propia demo,
-[`minimos/demos/chapter_00_machine.py`](../minimos/demos/chapter_00_machine.py).
+La demo hace algo que normalmente nunca verás: pone un programa a correr
+**sin sistema operativo**. Lo carga en la RAM, baja a modo usuario y lo
+sigue instrucción a instrucción. El programa suma 1 + 2 + 3 + 4 + 5, guarda el
+resultado en la memoria y, al final, intenta apagar la máquina con `HALT`.
+En lugar del kernel hay una función mínima que atiende las trampas, escrita
+en la propia demo
+([`minimos/demos/chapter_00_machine.py`](../minimos/demos/chapter_00_machine.py)).
 
-Qué observar:
+Así empieza la salida:
 
-- **El bucle.** El pc va de 8 a 16 y vuelve a 8. `r1` baja de 5 a 0 y `r2`
-  acumula 5, 9, 12, 14 y 15.
-- **La interrupción del reloj.** Tras la instrucción 12 salta una trampa
-  aunque el programa no ha hecho nada especial. La CPU pasa a modo kernel, el
-  manejador devuelve el control y el programa sigue como si nada: sus
+```
+  nº   instrucción          estado de la CPU DESPUÉS de ejecutarla
+   1   LOADI r1, 5          pc=   4  r0=    0  r1=    5  r2=    0  r3=    0  modo=usuario
+   2   LOADI r2, 0          pc=   8  r0=    0  r1=    5  r2=    0  r3=    0  modo=usuario
+   3   ADD r2, r1           pc=  12  r0=    0  r1=    5  r2=    5  r3=    0  modo=usuario
+   4   ADDI r1, -1          pc=  16  r0=    0  r1=    4  r2=    5  r3=    0  modo=usuario
+   5   JNZ r1, 8            pc=   8  r0=    0  r1=    4  r2=    5  r3=    0  modo=usuario
+```
+
+Cada fila es una vuelta del ciclo de la CPU. Lee la columna `pc`: avanza de
+4 en 4, porque cada instrucción ocupa 4 bytes, hasta que `JNZ` la hace volver
+a 8. Así se ve un bucle desde dentro.
+
+Qué más observar:
+
+- **La suma.** `r1` baja de 5 a 0 y `r2` va acumulando 5, 9, 12, 14 y 15.
+- **La interrupción del reloj.** Tras la instrucción 12 aparece una trampa
+  aunque el programa no ha hecho nada especial:
+
+  ```
+    12   ADD r2, r1           pc=  12  r0=    0  r1=    2  r2=   14  r3=    0  modo=usuario
+
+     *** TRAMPA: interrupción de reloj en pc=12 ***
+     La CPU está ahora en modo kernel.
+  ```
+
+  El manejador devuelve el control y el programa sigue como si nada: sus
   registros no han cambiado.
 - **La instrucción prohibida.** Al llegar a `HALT`, la CPU no se apaga. Salta
   una trampa de instrucción ilegal y es el manejador quien decide apagar la
@@ -257,7 +321,8 @@ xv6 dos veces, las interrupciones caerán en instrucciones distintas.
 ## Ejercicios
 
 - **Cámbialo** · [Multiplicar sumando](../exercises/cap00_cambialo_multiplicar/enunciado.md):
-  escribe un programa que multiplique usando solo sumas.
+  escribe un programa que multiplique usando solo sumas. El
+  [apéndice A](apendice-a-instrucciones.md) te dice todo lo que necesitas.
 - **Rómpelo** · [Provoca las trampas](../exercises/cap00_rompelo_trampas/enunciado.md):
   escribe programas que hagan saltar a propósito una llamada al sistema, una
   instrucción ilegal por ejecutar datos y un fallo de página.
