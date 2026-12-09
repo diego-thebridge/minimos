@@ -31,6 +31,8 @@ pytest exercises/cap02_cambialo_prioridades
 | 5 | [Olvidarse de la marca "escrita"](cap05_rompelo_sucia/enunciado.md) | Rómpelo |
 | 6 | [Cerrojos que duermen](cap06_cambialo_dormir/enunciado.md) | Cámbialo |
 | 6 | [Un cerrojo sin SWAP](cap06_rompelo_cerrojo/enunciado.md) | Rómpelo |
+| 7 | [Borrar ficheros](cap07_cambialo_borrar/enunciado.md) | Cámbialo |
+| 7 | [Olvidarse de apuntar el bloque](cap07_rompelo_mapa/enunciado.md) | Rómpelo |
 
 Las soluciones están en [`_soluciones/`](_soluciones/). Inténtalo antes de
 mirarlas.

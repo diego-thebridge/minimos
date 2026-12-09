@@ -2,6 +2,8 @@
 #
 # Llamadas al sistema para enseñar cosas en la pantalla.
 
+from .files import get_file
+from .filesystem import FileSystemError
 from .paging import make_resident
 from .user_memory import BadUserAddress, copy_from_user
 
@@ -18,15 +20,20 @@ def sys_print_number(kernel, process, number, _unused_1, _unused_2):
 def sys_write(kernel, process, file_descriptor, address, length):
     """write(fd, dirección, longitud): escribe bytes de la memoria del proceso.
 
-    De momento solo existe el descriptor 1, la consola. Devuelve cuántos bytes
-    ha escrito, o -1 si algo falla.
+    El descriptor 1 es la consola. Desde el capítulo 7, cualquier otro
+    descriptor puede ser un fichero abierto con open(): write mira en la
+    tabla de descriptores del proceso a qué corresponde. Devuelve cuántos
+    bytes ha escrito, o -1 si algo falla.
     """
-    if file_descriptor != CONSOLE_FILE_DESCRIPTOR:
-        return kernel.write_to_file(process, file_descriptor, address, length)
+    open_file = get_file(process, file_descriptor)
+    if open_file is None or not open_file.writable:
+        return ERROR
     make_resident(kernel, process, address, length)  # Capítulo 5.
     try:
         data = copy_from_user(kernel.machine, process, address, length)
     except BadUserAddress:
         return ERROR
-    kernel.console.write(data)
-    return length
+    try:
+        return open_file.write(kernel, data)
+    except FileSystemError:
+        return ERROR

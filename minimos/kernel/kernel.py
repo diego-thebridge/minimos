@@ -15,6 +15,7 @@
 from minimos.machine import TrapKind
 
 from .console import Console
+from .files import ConsoleFile, close_all, install
 from .context_switch import restore_context, save_context
 from .frame_allocator import FrameAllocator
 from .loader import load_program
@@ -30,7 +31,7 @@ DEFAULT_QUANTUM = 10
 
 class Kernel:
     def __init__(self, machine, scheduler=None, quantum=DEFAULT_QUANTUM, console=None,
-                 swap=None, replacement_policy=None):
+                 swap=None, replacement_policy=None, file_system=None):
         self.machine = machine
         self.scheduler = scheduler if scheduler is not None else RoundRobinScheduler()
         self.quantum = quantum
@@ -53,6 +54,11 @@ class Kernel:
         self.swap = swap
         # Capítulo 6: el marco de la página compartida, si alguien la ha pedido.
         self.shared_frame = None
+        # Capítulo 7: el sistema de ficheros (si hay disco formateado) y la
+        # consola vista como fichero, que todo proceso tiene en los
+        # descriptores 0 y 1.
+        self.file_system = file_system
+        self.console_file = ConsoleFile(self.console)
         self.replacement_policy = replacement_policy if replacement_policy is not None else FifoPolicy()
         if swap is not None:
             self.frame_allocator.policy = self.replacement_policy
@@ -68,6 +74,8 @@ class Kernel:
         process = self.process_table.allocate(name)
         process.priority = priority
         process.page_table, process.frames = load_program(self.machine, self.frame_allocator, program_bytes)
+        install(process, self.console_file)  # descriptor 0: entrada estándar
+        install(process, self.console_file)  # descriptor 1: salida estándar
         # Un proceso nuevo empieza con todos los registros a 0 y el pc en 0,
         # que es donde el cargador ha puesto la primera instrucción.
         process.saved_context.program_counter = 0
@@ -145,6 +153,7 @@ class Kernel:
         process.state = ProcessState.ZOMBIE
         process.exit_status = exit_status
         self.free_memory(process)
+        close_all(process)  # Capítulo 7.
         # Los hijos que deja huérfanos ya no tienen a quién avisar.
         for other in self.process_table.live_processes():
             if other.parent_pid == process.pid:
@@ -163,10 +172,6 @@ class Kernel:
         for slot in process.swap_slots.values():
             self.swap.free_slot(slot)
         process.swap_slots = {}
-
-    def write_to_file(self, process, file_descriptor, address, length):
-        """Escribir en un fichero. Hasta el capítulo 7 no hay ficheros."""
-        return 0xFFFF
 
     # --- Dormir y despertar (capítulo 3) -------------------------------------
 

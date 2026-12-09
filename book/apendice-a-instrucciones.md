@@ -99,9 +99,14 @@ en `r0`; 65535 (−1 en 16 bits) significa error. La tabla está en
 | 3 | `fork` | — | pid del hijo al padre, 0 al hijo | 3 |
 | 4 | `wait` | — | pid del hijo en `r0`, su código en `r1` | 3 |
 | 5 | `exec` | `r1`: dirección del texto "programa argumentos", acabado en 0 | no vuelve si va bien | 3 |
-| 6 | `write` | `r1`: descriptor, `r2`: dirección, `r3`: longitud | bytes escritos | 3 |
+| 6 | `write` | `r1`: descriptor, `r2`: dirección, `r3`: longitud | bytes escritos | 3 y 7 |
 | 7 | `sbrk` | `r1`: cuántos bytes más | dónde empieza el trozo nuevo | 4 |
 | 8 | `shared_page` | — | 0xF000, donde queda la página compartida | 6 |
 | 9 | `yield` | — | 0, cuando le vuelve a tocar la CPU | 6 |
 | 10 | `lock_acquire` | `r1`: número de cerrojo | 0 (ejercicio del capítulo 6) | 6 |
 | 11 | `lock_release` | `r1`: número de cerrojo | 0, o −1 si no era suyo (ejercicio) | 6 |
+| 12 | `open` | `r1`: ruta, `r2`: 0 leer / 1 escribir | un descriptor | 7 |
+| 13 | `read` | `r1`: descriptor, `r2`: dirección, `r3`: longitud | bytes leídos (0 = fin) | 7 |
+| 14 | `close` | `r1`: descriptor | 0 | 7 |
+| 15 | `mkdir` | `r1`: ruta | 0 | 7 |
+| 16 | `unlink` | `r1`: ruta | 0 (ejercicio del capítulo 7) | 7 |

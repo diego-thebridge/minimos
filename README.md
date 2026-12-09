@@ -20,6 +20,7 @@ python -m minimos run 3       # fork, exec, exit y wait
 python -m minimos run 4       # tablas de páginas, sbrk y protección de memoria
 python -m minimos run 5       # páginas que van y vienen del disco; FIFO y Belady
 python -m minimos run 6       # una carrera y tres formas de evitarla
+python -m minimos run 7       # ficheros y directorios que sobreviven al apagado
 python -m pytest              # tests del proyecto
 ```
 
@@ -34,7 +35,7 @@ python -m pytest              # tests del proyecto
 | 4 | [Espacios de direcciones y paginación](book/04-paginacion.md) | Escrito |
 | 5 | [Memoria virtual: fallos de página y reemplazo](book/05-memoria-virtual.md) | Escrito |
 | 6 | [Concurrencia: cerrojos y condiciones de carrera](book/06-concurrencia.md) | Escrito |
-| 7 | Sistema de ficheros | Pendiente |
+| 7 | [Sistema de ficheros](book/07-ficheros.md) | Escrito |
 | 8 | La shell: todo junto | Pendiente |
 | A | [Apéndice: las instrucciones de la máquina](book/apendice-a-instrucciones.md) | Escrito |
 

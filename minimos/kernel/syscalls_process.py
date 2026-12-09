@@ -8,6 +8,7 @@
 
 from minimos.machine import INSTRUCTION_SIZE, CpuContext, PageTableEntry
 
+from .files import share_all
 from .loader import ARGUMENTS_ADDRESS, HEAP_START, MAX_ARGUMENT_LENGTH, load_program
 from .paging import make_resident, read_page_content
 from .process import ProcessState
@@ -43,6 +44,7 @@ def sys_fork(kernel, process, _unused_1, _unused_2, _unused_3):
     child.parent_pid = process.pid
     child.priority = process.priority
     child.break_address = process.break_address
+    share_all(process, child)  # Capítulo 7: el hijo hereda los ficheros abiertos.
     # Los registros del hijo son una copia de los del padre, con el pc ya
     # avanzado tras la SYSCALL. Solo cambia r0: el hijo recibe un 0.
     child.saved_context = process.saved_context.copy()

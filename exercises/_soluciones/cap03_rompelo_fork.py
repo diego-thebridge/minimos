@@ -7,6 +7,7 @@
 # dormía en su wait, se despierta, recoge a ese hijo, que salió con
 # código 0, e imprime 0. Nadie hace exec: "saluda" nunca llega a correr.
 
+from minimos.kernel.files import share_all
 from minimos.kernel.process import ProcessState
 from minimos.kernel.syscalls_process import copy_memory
 
@@ -25,6 +26,8 @@ def broken_fork(kernel, process, _unused_1, _unused_2, _unused_3):
         return ERROR
     child.parent_pid = process.pid
     child.priority = process.priority
+    child.break_address = process.break_address
+    share_all(process, child)
     child.saved_context = process.saved_context.copy()
     child.state = ProcessState.RUNNABLE
     kernel.scheduler.add_ready_process(child)

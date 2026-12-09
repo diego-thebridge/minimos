@@ -15,6 +15,7 @@ from minimos.demos import (
     chapter_04_paging,
     chapter_05_swapping,
     chapter_06_concurrency,
+    chapter_07_files,
 )
 
 CHAPTERS = {
@@ -25,6 +26,7 @@ CHAPTERS = {
     4: ("Espacios de direcciones y paginación", chapter_04_paging.run_demo),
     5: ("Memoria virtual: fallos de página y reemplazo", chapter_05_swapping.run_demo),
     6: ("Concurrencia: cerrojos y condiciones de carrera", chapter_06_concurrency.run_demo),
+    7: ("Sistema de ficheros", chapter_07_files.run_demo),
 }
 
 

@@ -33,7 +33,7 @@
   <text x="581" y="106" font-size="16" text-anchor="middle" fill="#064e3b" font-weight="bold">Persistencia</text>
   <text x="581" y="124" font-size="12" text-anchor="middle" fill="#064e3b">que los datos sobrevivan</text>
   <text x="581" y="139" font-size="12" text-anchor="middle" fill="#064e3b">al apagado</text>
-  <rect x="516" y="160" width="130" height="44" rx="6" fill="#ffffff" stroke="#6ee7b7" stroke-dasharray="4 3"/>
+  <rect x="516" y="160" width="130" height="44" rx="6" fill="#d1fae5"/>
   <text x="581" y="178" font-size="13" text-anchor="middle" fill="#111827">7 · Sistema de</text>
   <text x="581" y="195" font-size="13" text-anchor="middle" fill="#111827">ficheros</text>
 

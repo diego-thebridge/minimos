@@ -21,6 +21,8 @@ from exercises._soluciones import (
     cap05_rompelo_sucia as solution_dirty,
     cap06_cambialo_dormir as solution_sleeplock,
     cap06_rompelo_cerrojo as solution_lock,
+    cap07_cambialo_borrar as solution_unlink,
+    cap07_rompelo_mapa as solution_bitmap,
 )
 from exercises.cap00_cambialo_multiplicar import checks as multiply_checks, programa as starter_multiply
 from exercises.cap00_rompelo_trampas import checks as traps_checks, programas as starter_traps
@@ -43,6 +45,9 @@ from exercises.cap05_rompelo_sucia import roto as starter_dirty
 from exercises.cap06_cambialo_dormir import cerrojos as starter_sleeplock, checks as sleeplock_checks
 from exercises.cap06_rompelo_cerrojo import checks as lock_checks, respuestas as starter_lock_answers
 from exercises.cap06_rompelo_cerrojo import roto as starter_lock
+from exercises.cap07_cambialo_borrar import borrar as starter_unlink, checks as unlink_checks
+from exercises.cap07_rompelo_mapa import checks as bitmap_checks, respuestas as starter_bitmap_answers
+from exercises.cap07_rompelo_mapa import roto as starter_bitmap
 
 # (nombre, comprobación, argumentos con la solución, argumentos con el inicio)
 EXERCISE_CHECKS = [
@@ -88,6 +93,12 @@ EXERCISE_CHECKS = [
     ("cerrojo_roto", lock_checks.check_is_broken, (solution_lock,), (starter_lock,)),
     ("cerrojo_respuesta", lock_checks.check_answer,
      (solution_lock, solution_lock), (starter_lock, starter_lock_answers)),
+    ("borrar_nombre", unlink_checks.check_removes_the_name, (solution_unlink,), (starter_unlink,)),
+    ("borrar_libera", unlink_checks.check_frees_inode_and_blocks, (solution_unlink,), (starter_unlink,)),
+    ("borrar_errores", unlink_checks.check_errors, (solution_unlink,), (starter_unlink,)),
+    ("mapa_roto", bitmap_checks.check_is_broken, (solution_bitmap,), (starter_bitmap,)),
+    ("mapa_respuesta", bitmap_checks.check_answer,
+     (solution_bitmap, solution_bitmap), (starter_bitmap, starter_bitmap_answers)),
 ]
 
 @pytest.mark.parametrize("name, check, solution_args, _starter_args", EXERCISE_CHECKS,

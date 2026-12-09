@@ -50,6 +50,8 @@ class Process:
     # Capítulo 5: página virtual -> hueco del área de intercambio donde hay
     # una copia de esa página en el disco.
     swap_slots: dict = field(default_factory=dict)
+    # Capítulo 7: la tabla de descriptores de fichero (ver files.py).
+    files: list = field(default_factory=lambda: [None] * 8)
 
 
 class ProcessTable:

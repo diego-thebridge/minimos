@@ -13,6 +13,7 @@
 from minimos.machine import INSTRUCTION_SIZE
 
 from .syscalls_console import sys_print_number, sys_write
+from .syscalls_files import sys_close, sys_mkdir, sys_open, sys_read
 from .syscalls_memory import sys_sbrk
 from .syscalls_process import sys_exec, sys_exit, sys_fork, sys_getpid, sys_wait
 from .syscalls_sync import sys_shared_page, sys_yield
@@ -31,6 +32,12 @@ SYSCALL_YIELD = 9
 # duermen. Las añade el propio ejercicio a la tabla.
 SYSCALL_LOCK_ACQUIRE = 10
 SYSCALL_LOCK_RELEASE = 11
+SYSCALL_OPEN = 12
+SYSCALL_READ = 13
+SYSCALL_CLOSE = 14
+SYSCALL_MKDIR = 15
+# Reservada para el ejercicio "cámbialo" del capítulo 7: borrar un fichero.
+SYSCALL_UNLINK = 16
 
 # número -> (nombre, función que la atiende)
 SYSCALL_TABLE = {
@@ -44,6 +51,10 @@ SYSCALL_TABLE = {
     SYSCALL_SBRK: ("sbrk", sys_sbrk),
     SYSCALL_SHARED_PAGE: ("shared_page", sys_shared_page),
     SYSCALL_YIELD: ("yield", sys_yield),
+    SYSCALL_OPEN: ("open", sys_open),
+    SYSCALL_READ: ("read", sys_read),
+    SYSCALL_CLOSE: ("close", sys_close),
+    SYSCALL_MKDIR: ("mkdir", sys_mkdir),
 }
 
 ERROR = 0xFFFF  # -1 en 16 bits

@@ -47,7 +47,7 @@ escribe su 58 encima, como si la suma del hijo no hubiera pasado.
 
 Eso es una **condición de carrera**: el resultado depende de cómo se
 intercalen los dos procesos, es decir, de en qué instrucción exacta salta el
-reloj. En la demo, sin protección, el contador acaba en 288, 307, 275... y
+reloj. En la demo, sin protección, el contador acaba en 316, 325, 272... y
 cambia con cada semilla. Es el peor tipo de error: no siempre se ve, y
 cuando se ve no se puede repetir a voluntad. (En MinimOS sí, gracias a la
 semilla. En un ordenador de verdad, no.)
