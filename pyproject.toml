@@ -1,0 +1,15 @@
+[project]
+name = "minimos"
+version = "0.1.0"
+description = "Un sistema operativo educativo en Python, con su libro"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+# Por defecto solo se ejecutan los tests del proyecto. Los de los ejercicios
+# se lanzan uno a uno: pytest exercises/cap02_cambialo_prioridades
+testpaths = ["tests"]
+pythonpath = ["."]

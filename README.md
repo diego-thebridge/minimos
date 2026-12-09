@@ -1,0 +1,57 @@
+# MinimOS
+
+Un sistema operativo educativo escrito en Python, que corre sobre una máquina
+simulada, y un libro que explica cada concepto enlazando a la parte exacta del
+código que lo implementa. Sigue la línea de MINIX y xv6, pero sin C ni
+hardware: el objetivo es entender **qué decide un sistema operativo y por
+qué**.
+
+## Empezar
+
+Necesitas Python 3.12 o posterior. No hay dependencias salvo `pytest` para los
+tests.
+
+```
+python -m minimos list        # capítulos con demo
+python -m minimos run 0       # la máquina desnuda, instrucción a instrucción
+python -m minimos run 1       # dos procesos y sus cambios de contexto
+python -m minimos run 2       # planificación round-robin con diagrama de Gantt
+python -m pytest              # tests del proyecto
+```
+
+## El libro
+
+| # | Capítulo | Estado |
+|---|----------|--------|
+| 0 | [La máquina: CPU, memoria, reloj y modo usuario/kernel](book/00-la-maquina.md) | Escrito |
+| 1 | [Procesos y cambio de contexto](book/01-procesos.md) | Escrito |
+| 2 | [Planificación](book/02-planificacion.md) | Escrito |
+| 3 | Llamadas al sistema | Pendiente |
+| 4 | Espacios de direcciones y paginación | Pendiente |
+| 5 | Fallos de página y reemplazo | Pendiente |
+| 6 | Concurrencia: locks y condiciones de carrera | Pendiente |
+| 7 | Sistema de ficheros | Pendiente |
+| 8 | La shell: todo junto | Pendiente |
+
+Cada capítulo tiene ejercicios en [`exercises/`](exercises/README.md).
+
+## Cómo está organizado
+
+```
+minimos/
+  machine/     # Hardware simulado: CPU, RAM, MMU, reloj, disco
+  kernel/      # El sistema operativo: procesos, planificador, llamadas al sistema
+  programs/    # Ensamblador y programas de usuario
+  viz/         # Visualización en terminal
+  demos/       # Una demo por capítulo
+book/          # El libro, un fichero por capítulo
+exercises/     # Ejercicios con tests que dicen si están resueltos
+tests/
+```
+
+**Regla de oro:** `kernel/` solo toca el hardware a través de la API pública
+de `minimos.machine`. Un test lo comprueba
+([`tests/test_kernel_machine_boundary.py`](tests/test_kernel_machine_boundary.py)).
+
+Toda ejecución es reproducible: la misma semilla produce exactamente la misma
+ejecución ([`tests/test_determinism.py`](tests/test_determinism.py)).
