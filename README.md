@@ -16,6 +16,12 @@ python -m minimos list        # capítulos con demo
 python -m minimos run 0       # la máquina desnuda, instrucción a instrucción
 python -m minimos run 1       # dos procesos y sus cambios de contexto
 python -m minimos run 2       # planificación round-robin con diagrama de Gantt
+python -m minimos run 3       # fork, exec, exit y wait
+python -m minimos run 4       # tablas de páginas, sbrk y protección de memoria
+python -m minimos run 5       # páginas que van y vienen del disco; FIFO y Belady
+python -m minimos run 6       # una carrera y tres formas de evitarla
+python -m minimos run 7       # ficheros y directorios que sobreviven al apagado
+python -m minimos run 8       # la shell (añade --interactivo para escribir tú)
 python -m pytest              # tests del proyecto
 ```
 
@@ -26,12 +32,12 @@ python -m pytest              # tests del proyecto
 | 0 | [Qué es un sistema operativo (y la máquina sobre la que corre)](book/00-la-maquina.md) | Escrito |
 | 1 | [Procesos y cambio de contexto](book/01-procesos.md) | Escrito |
 | 2 | [Planificación](book/02-planificacion.md) | Escrito |
-| 3 | Llamadas al sistema | Pendiente |
-| 4 | Espacios de direcciones y paginación | Pendiente |
-| 5 | Fallos de página y reemplazo | Pendiente |
-| 6 | Concurrencia: locks y condiciones de carrera | Pendiente |
-| 7 | Sistema de ficheros | Pendiente |
-| 8 | La shell: todo junto | Pendiente |
+| 3 | [Llamadas al sistema](book/03-llamadas-al-sistema.md) | Escrito |
+| 4 | [Espacios de direcciones y paginación](book/04-paginacion.md) | Escrito |
+| 5 | [Memoria virtual: fallos de página y reemplazo](book/05-memoria-virtual.md) | Escrito |
+| 6 | [Concurrencia: cerrojos y condiciones de carrera](book/06-concurrencia.md) | Escrito |
+| 7 | [Sistema de ficheros](book/07-ficheros.md) | Escrito |
+| 8 | [La shell: todo junto](book/08-shell.md) | Escrito |
 | A | [Apéndice: las instrucciones de la máquina](book/apendice-a-instrucciones.md) | Escrito |
 
 Cada capítulo tiene ejercicios en [`exercises/`](exercises/README.md).

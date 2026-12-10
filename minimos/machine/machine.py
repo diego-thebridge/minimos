@@ -83,7 +83,7 @@ class Machine:
 
         El kernel no la necesita: él usa read_context() durante una trampa.
         """
-        return self._cpu.mode, CpuContext(list(self._cpu.registers), self._cpu.program_counter)
+        return self._cpu.mode, self._snapshot()
 
     # --- Lo que el kernel puede hacer (solo en modo kernel) ------------------
 
@@ -96,15 +96,16 @@ class Machine:
         self._trap_handler = handler
 
     def read_context(self):
-        """Devuelve una copia de los registros y el pc del programa interrumpido."""
+        """Devuelve una copia de los registros, el pc y el sp del programa interrumpido."""
         self._require_kernel_mode("read_context")
-        return CpuContext(list(self._cpu.registers), self._cpu.program_counter)
+        return self._snapshot()
 
     def write_context(self, context):
-        """Carga en la CPU los registros y el pc que se le pasan."""
+        """Carga en la CPU los registros, el pc y el sp que se le pasan."""
         self._require_kernel_mode("write_context")
         self._cpu.registers = list(context.registers)
         self._cpu.program_counter = context.program_counter
+        self._cpu.stack_pointer = context.stack_pointer
 
     def set_page_table(self, page_table):
         """Indica a la MMU qué tabla de páginas usar (None la apaga)."""
@@ -185,6 +186,10 @@ class Machine:
         self._trap_handler(trap)
         if not self._halted and self._cpu.mode != CpuMode.USER:
             raise RuntimeError("el manejador de trampas terminó sin llamar a return_to_user() ni a halt()")
+
+    def _snapshot(self):
+        cpu = self._cpu
+        return CpuContext(list(cpu.registers), cpu.program_counter, cpu.stack_pointer)
 
     def _require_kernel_mode(self, operation):
         if self._cpu.mode != CpuMode.KERNEL:

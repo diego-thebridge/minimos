@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 330" font-family="Helvetica, Arial, sans-serif">
+  <rect width="700" height="330" fill="#ffffff"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+  <text x="16" y="26" font-size="14" font-weight="bold" fill="#1e3a8a">modo usuario · el programa</text>
+  <rect x="16" y="36" width="250" height="110" rx="10" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+  <g font-family="Menlo, Consolas, monospace" font-size="13" fill="#111827">
+    <text x="30" y="62">LOADI r0, 6     ; write</text>
+    <text x="30" y="82">LOADI r1, 1     ; fd</text>
+    <text x="30" y="102">LOADI r2, texto  ; dirección</text>
+    <text x="30" y="122">LOADI r3, 5     ; longitud</text>
+    <text x="30" y="140" font-weight="bold">SYSCALL</text>
+  </g>
+  <rect x="16" y="250" width="250" height="56" rx="10" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+  <text x="30" y="274" font-size="13" fill="#1e3a8a">sigue por la instrucción siguiente,</text>
+  <text x="30" y="294" font-size="13" fill="#1e3a8a">con el resultado en <tspan font-family="Menlo, Consolas, monospace">r0</tspan> (= 5)</text>
+
+  <text x="684" y="26" font-size="14" font-weight="bold" fill="#78350f" text-anchor="end">modo kernel · handle_system_call</text>
+  <rect x="330" y="36" width="354" height="270" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+  <g font-size="13" fill="#78350f">
+    <text x="346" y="62">① pc += 4  (para no repetir la SYSCALL)</text>
+    <text x="346" y="86">② número = r0 → buscar en la tabla:</text>
+  </g>
+  <g font-family="Menlo, Consolas, monospace" font-size="12" fill="#111827">
+    <rect x="370" y="96" width="270" height="20" fill="#fffbeb" stroke="#fcd34d"/><text x="380" y="111">0  exit</text>
+    <rect x="370" y="116" width="270" height="20" fill="#fffbeb" stroke="#fcd34d"/><text x="380" y="131">3  fork</text>
+    <rect x="370" y="136" width="270" height="20" fill="#fffbeb" stroke="#fcd34d"/><text x="380" y="151">4  wait</text>
+    <rect x="370" y="156" width="270" height="20" fill="#fffbeb" stroke="#fcd34d"/><text x="380" y="171">5  exec</text>
+    <rect x="370" y="176" width="270" height="20" fill="#f59e0b"/><text x="380" y="191" fill="#ffffff">6  write  → sys_write(r1, r2, r3)</text>
+    <text x="380" y="211" fill="#92400e">…</text>
+  </g>
+  <g font-size="13" fill="#78350f">
+    <text x="346" y="240">③ sys_write copia el texto de la memoria</text>
+    <text x="364" y="258">del proceso y lo escribe en la consola</text>
+    <text x="346" y="284">④ r0 = resultado</text>
+  </g>
+  <line x1="268" y1="134" x2="326" y2="70" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="290" y="92" font-size="11" fill="#b91c1c" font-weight="bold">trampa</text>
+  <line x1="326" y1="282" x2="270" y2="278" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+</svg>

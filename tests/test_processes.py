@@ -44,7 +44,7 @@ def test_kernel_halts_machine_when_no_process_is_left():
 def test_faulty_process_is_killed_and_the_rest_continue():
     _machine, kernel, _trace = make_kernel(quantum=3)
     faulty = spawn_source(kernel, "roto", """
-        LOADI r1, 0x8000       ; una dirección que este proceso no tiene
+        LOADI r1, 0x4000       ; una dirección que este proceso no tiene
         LOAD r2, [r1]
     """)
     healthy = spawn_source(kernel, "sano", make_counter_source(1, 3))
@@ -67,7 +67,7 @@ def test_processes_share_virtual_address_zero_without_clashing():
     _machine, kernel, _trace = make_kernel()
     process_a = spawn_source(kernel, "A", make_counter_source(1, 1))
     process_b = spawn_source(kernel, "B", make_counter_source(1, 1))
-    assert process_a.page_table[0] != process_b.page_table[0]
+    assert process_a.page_table[0].frame != process_b.page_table[0].frame
 
 
 def test_memory_is_returned_when_a_process_ends():

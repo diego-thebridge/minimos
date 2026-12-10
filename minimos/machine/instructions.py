@@ -34,6 +34,15 @@ class Opcode(IntEnum):
     JNZ = 10     # JNZ ra, destino     ->  salta si ra != 0
     SYSCALL = 11 # Pide un servicio al kernel (provoca una trampa).
     HALT = 12    # Apaga la CPU. Solo se permite en modo kernel.
+    SWAP = 13    # SWAP ra, [rb]       ->  intercambia ra y memoria[rb], de una vez
+                 # (capítulo 6: book/06-concurrencia.md).
+    # La pila (capítulo 4: book/04-paginacion.md, sección "La pila"). Usan
+    # un registro aparte, el puntero de pila (sp), que apunta a la última
+    # palabra guardada. La pila crece hacia direcciones más bajas.
+    PUSH = 14    # PUSH ra             ->  sp = sp - 2; memoria[sp] = ra
+    POP = 15     # POP ra              ->  ra = memoria[sp]; sp = sp + 2
+    CALL = 16    # CALL destino        ->  PUSH de la dirección de vuelta y salta
+    RET = 17     # RET                 ->  POP de la dirección de vuelta y salta allí
 
 
 # Instrucciones que un programa de usuario no puede ejecutar.

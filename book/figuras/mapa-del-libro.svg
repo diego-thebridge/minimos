@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" font-family="Helvetica, Arial, sans-serif">
-  <rect width="680" height="420" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 394" font-family="Helvetica, Arial, sans-serif">
+  <rect width="680" height="394" fill="#ffffff"/>
   <rect x="20" y="16" width="640" height="48" rx="10" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/>
   <text x="340" y="46" font-size="15" text-anchor="middle" fill="#111827"><tspan font-weight="bold">0 · La máquina</tspan>  — sobre qué trabaja el sistema operativo</text>
 
@@ -11,12 +11,12 @@
   <g font-size="13" fill="#111827">
     <rect x="36" y="160" width="268" height="28" rx="6" fill="#dbeafe"/><text x="48" y="179">1 · Procesos y cambio de contexto</text>
     <rect x="36" y="192" width="268" height="28" rx="6" fill="#dbeafe"/><text x="48" y="211">2 · Planificación</text>
-    <rect x="36" y="224" width="268" height="28" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-dasharray="4 3"/><text x="48" y="243">3 · Llamadas al sistema</text>
+    <rect x="36" y="224" width="268" height="28" rx="6" fill="#dbeafe"/><text x="48" y="243">3 · Llamadas al sistema</text>
   </g>
   <text x="36" y="272" font-size="13" fill="#1e3a8a" font-weight="bold">La memoria</text>
   <g font-size="13" fill="#111827">
-    <rect x="36" y="278" width="130" height="28" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-dasharray="4 3"/><text x="46" y="297">4 · Paginación</text>
-    <rect x="174" y="278" width="130" height="28" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-dasharray="4 3"/><text x="184" y="297">5 · Reemplazo</text>
+    <rect x="36" y="278" width="130" height="28" rx="6" fill="#dbeafe"/><text x="46" y="297">4 · Paginación</text>
+    <rect x="174" y="278" width="130" height="28" rx="6" fill="#dbeafe"/><text x="184" y="297">5 · Reemplazo</text>
   </g>
 
   <!-- Concurrencia -->
@@ -24,8 +24,8 @@
   <text x="411" y="106" font-size="16" text-anchor="middle" fill="#831843" font-weight="bold">Concurrencia</text>
   <text x="411" y="124" font-size="12" text-anchor="middle" fill="#831843">que hacer cosas a la</text>
   <text x="411" y="139" font-size="12" text-anchor="middle" fill="#831843">vez no lo estropee</text>
-  <rect x="350" y="160" width="122" height="44" rx="6" fill="#ffffff" stroke="#f9a8d4" stroke-dasharray="4 3"/>
-  <text x="411" y="178" font-size="13" text-anchor="middle" fill="#111827">6 · Locks y</text>
+  <rect x="350" y="160" width="122" height="44" rx="6" fill="#fce7f3"/>
+  <text x="411" y="178" font-size="13" text-anchor="middle" fill="#111827">6 · Cerrojos y</text>
   <text x="411" y="195" font-size="13" text-anchor="middle" fill="#111827">carreras</text>
 
   <!-- Persistencia -->
@@ -33,12 +33,10 @@
   <text x="581" y="106" font-size="16" text-anchor="middle" fill="#064e3b" font-weight="bold">Persistencia</text>
   <text x="581" y="124" font-size="12" text-anchor="middle" fill="#064e3b">que los datos sobrevivan</text>
   <text x="581" y="139" font-size="12" text-anchor="middle" fill="#064e3b">al apagado</text>
-  <rect x="516" y="160" width="130" height="44" rx="6" fill="#ffffff" stroke="#6ee7b7" stroke-dasharray="4 3"/>
+  <rect x="516" y="160" width="130" height="44" rx="6" fill="#d1fae5"/>
   <text x="581" y="178" font-size="13" text-anchor="middle" fill="#111827">7 · Sistema de</text>
   <text x="581" y="195" font-size="13" text-anchor="middle" fill="#111827">ficheros</text>
 
   <rect x="20" y="332" width="640" height="48" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
   <text x="340" y="362" font-size="15" text-anchor="middle" fill="#78350f"><tspan font-weight="bold">8 · La shell</tspan>  — todo junto: un usuario escribe órdenes y el sistema las ejecuta</text>
-  <rect x="22" y="396" width="26" height="14" rx="3" fill="#dbeafe"/><text x="54" y="408" font-size="11" fill="#6b7280">ya escrito</text>
-  <rect x="124" y="396" width="26" height="14" rx="3" fill="#ffffff" stroke="#93c5fd" stroke-dasharray="4 3"/><text x="156" y="408" font-size="11" fill="#6b7280">por escribir</text>
 </svg>

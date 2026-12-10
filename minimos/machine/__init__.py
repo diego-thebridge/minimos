@@ -6,6 +6,7 @@
 from .cpu import CpuContext, CpuMode
 from .instructions import INSTRUCTION_SIZE, REGISTER_COUNT, WORD_SIZE
 from .machine import Machine
+from .mmu import PageTableEntry
 from .traps import Trap, TrapKind
 
 __all__ = [
@@ -13,6 +14,7 @@ __all__ = [
     "CpuMode",
     "INSTRUCTION_SIZE",
     "Machine",
+    "PageTableEntry",
     "REGISTER_COUNT",
     "Trap",
     "TrapKind",

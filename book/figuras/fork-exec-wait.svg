@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" font-family="Helvetica, Arial, sans-serif">
+  <rect width="720" height="250" fill="#ffffff"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+  <text x="14" y="64" font-size="14" font-weight="bold" fill="#1e3a8a">padre</text>
+  <text x="14" y="164" font-size="14" font-weight="bold" fill="#831843">hijo</text>
+  <!-- padre -->
+  <rect x="70" y="46" width="110" height="28" rx="6" fill="#3b82f6"/><text x="125" y="65" font-size="13" text-anchor="middle" fill="#fff">lanzador</text>
+  <rect x="180" y="46" width="60" height="28" rx="6" fill="#1d4ed8"/><text x="210" y="65" font-size="12" text-anchor="middle" fill="#fff">fork()</text>
+  <rect x="246" y="46" width="64" height="28" rx="6" fill="#1d4ed8"/><text x="278" y="65" font-size="12" text-anchor="middle" fill="#fff">wait()</text>
+  <rect x="316" y="46" width="258" height="28" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-dasharray="5 4"/><text x="445" y="65" font-size="12" text-anchor="middle" fill="#1e3a8a">dormido (SLEEPING)</text>
+  <rect x="580" y="46" width="128" height="28" rx="6" fill="#3b82f6"/><text x="644" y="65" font-size="12" text-anchor="middle" fill="#fff">wait() = 2 · imprime 7</text>
+  <!-- fork arrow -->
+  <path d="M210,76 C210,110 230,130 250,146" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+  <text x="168" y="112" font-size="11" fill="#475569">copia</text>
+  <!-- hijo -->
+  <rect x="252" y="146" width="70" height="28" rx="6" fill="#db2777"/><text x="287" y="165" font-size="12" text-anchor="middle" fill="#fff">exec()</text>
+  <rect x="326" y="146" width="208" height="28" rx="6" fill="#f472b6"/><text x="430" y="165" font-size="13" text-anchor="middle" fill="#fff">saluda: «hola, MinimOS»</text>
+  <rect x="538" y="146" width="58" height="28" rx="6" fill="#9d174d"/><text x="567" y="165" font-size="12" text-anchor="middle" fill="#fff">exit(7)</text>
+  <text x="430" y="196" font-size="11" text-anchor="middle" fill="#831843">el mismo proceso (pid 2), con otro programa</text>
+  <!-- wakeup -->
+  <path d="M584,144 C600,110 610,95 612,78" fill="none" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="624" y="118" font-size="11" fill="#b45309">wakeup</text>
+  <!-- labels -->
+  <text x="222" y="98" font-size="11" fill="#1e3a8a">r0 = 2</text>
+  <text x="254" y="140" font-size="11" fill="#831843">r0 = 0</text>
+  <line x1="70" y1="226" x2="700" y2="226" stroke="#9ca3af" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="704" y="244" font-size="12" fill="#6b7280" text-anchor="end">tiempo</text>
+</svg>

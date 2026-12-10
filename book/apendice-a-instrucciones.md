@@ -7,7 +7,8 @@
 
 ## El juego de instrucciones
 
-Nuestra CPU entiende 13 instrucciones, definidas en la clase `Opcode` de
+Nuestra CPU entiende 18 instrucciones (las cuatro de la pila llegan en el
+capítulo 4 y `SWAP` en el capítulo 6), definidas en la clase `Opcode` de
 [`minimos/machine/instructions.py`](../minimos/machine/instructions.py).
 
 | Instrucción | Qué hace |
@@ -23,12 +24,19 @@ Nuestra CPU entiende 13 instrucciones, definidas en la clase `Opcode` de
 | `SYSCALL` | llamada al sistema (provoca una trampa) |
 | `HALT` | apaga la CPU (prohibida en modo usuario) |
 | `NOP` | no hace nada |
+| `SWAP r1, [r2]` | intercambia r1 con la memoria en la dirección r2, de una vez (capítulo 6) |
+| `PUSH r1` / `POP r1` | guarda r1 en la pila / saca lo último de la pila a r1 (capítulo 4) |
+| `CALL destino` / `RET` | llama a una subrutina / vuelve de ella (capítulo 4) |
 
 Hay cuatro registros, `r0` a `r3`, de 16 bits cada uno: guardan números del 0
 al 65535. Si una suma se pasa, da la vuelta (65535 + 1 = 0). Por eso
 `ADDI r1, -1` funciona: −1 se guarda como 65535, y sumar 65535 es lo mismo
 que restar 1. Las palabras de memoria que leen `LOAD` y `STORE` también
 tienen 16 bits, es decir, 2 bytes.
+
+Además está el **puntero de pila** (`sp`), que no es uno de los cuatro
+registros: solo lo mueven `PUSH`, `POP`, `CALL` y `RET`. Un proceso empieza
+con `sp = 0xF000` y la pila vacía; cada `PUSH` o `CALL` le resta 2.
 
 ## Cómo se guarda una instrucción
 
@@ -85,12 +93,26 @@ etiquetas que aparecen más abajo.
 ## Las llamadas al sistema disponibles
 
 Un programa pide algo al kernel poniendo en `r0` el número de la llamada, en
-`r1` el argumento, y ejecutando `SYSCALL`. Por ahora hay dos
-([`minimos/kernel/syscalls.py`](../minimos/kernel/syscalls.py)):
+`r1`, `r2` y `r3` los argumentos, y ejecutando `SYSCALL`. El resultado vuelve
+en `r0`; 65535 (−1 en 16 bits) significa error. La tabla está en
+[`minimos/kernel/syscalls.py`](../minimos/kernel/syscalls.py):
 
-| `r0` | Llamada | `r1` |
-|------|---------|------|
-| 0 | `exit`: termina el proceso | código de salida |
-| 1 | imprimir un número | el número |
-
-El capítulo 3 añadirá más.
+| `r0` | Llamada | Argumentos | Devuelve | Capítulo |
+|------|---------|------------|----------|----------|
+| 0 | `exit` | `r1`: código de salida | no vuelve | 1 |
+| 1 | `print_number` | `r1`: el número | 0 | 1 |
+| 2 | `getpid` | — | el pid | 3 |
+| 3 | `fork` | — | pid del hijo al padre, 0 al hijo | 3 |
+| 4 | `wait` | — | pid del hijo en `r0`, su código en `r1` | 3 |
+| 5 | `exec` | `r1`: dirección del texto "programa argumentos", acabado en 0 | no vuelve si va bien | 3 |
+| 6 | `write` | `r1`: descriptor, `r2`: dirección, `r3`: longitud | bytes escritos | 3 y 7 |
+| 7 | `sbrk` | `r1`: cuántos bytes más | dónde empieza el trozo nuevo | 4 |
+| 8 | `shared_page` | — | 0xF000, donde queda la página compartida | 6 |
+| 9 | `yield` | — | 0, cuando le vuelve a tocar la CPU | 6 |
+| 10 | `lock_acquire` | `r1`: número de cerrojo | 0 (ejercicio del capítulo 6) | 6 |
+| 11 | `lock_release` | `r1`: número de cerrojo | 0, o −1 si no era suyo (ejercicio) | 6 |
+| 12 | `open` | `r1`: ruta, `r2`: 0 leer / 1 escribir | un descriptor | 7 |
+| 13 | `read` | `r1`: descriptor, `r2`: dirección, `r3`: longitud | bytes leídos (0 = fin) | 7 |
+| 14 | `close` | `r1`: descriptor | 0 | 7 |
+| 15 | `mkdir` | `r1`: ruta | 0 | 7 |
+| 16 | `unlink` | `r1`: ruta | 0 (ejercicio del capítulo 7) | 7 |

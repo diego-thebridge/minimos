@@ -31,16 +31,29 @@ class CpuMode(Enum):
 
 @dataclass
 class CpuContext:
-    """Una foto del estado de la CPU: los registros y el contador de programa.
+    """Una foto del estado de la CPU: los registros, el contador de programa
+    y el puntero de pila.
 
     Es exactamente lo que el kernel guarda y restaura al cambiar de proceso.
     """
 
     registers: list
     program_counter: int
+    stack_pointer: int = 0
 
     def copy(self):
-        return CpuContext(list(self.registers), self.program_counter)
+        return CpuContext(list(self.registers), self.program_counter, self.stack_pointer)
+
+
+def page_fault_trap(program_counter, fault):
+    """Convierte el aviso de la MMU en una trampa para el kernel."""
+    return Trap(
+        TrapKind.PAGE_FAULT,
+        program_counter,
+        f"dirección {fault.virtual_address}: {fault.reason}",
+        fault_address=fault.virtual_address,
+        fault_on_write=fault.is_write,
+    )
 
 
 class CentralProcessingUnit:
@@ -49,6 +62,10 @@ class CentralProcessingUnit:
         self.mmu = mmu
         self.registers = [0] * REGISTER_COUNT
         self.program_counter = 0
+        # El puntero de pila no es uno de los 4 registros de uso general:
+        # solo lo mueven PUSH, POP, CALL y RET (y el kernel, al cambiar de
+        # proceso).
+        self.stack_pointer = 0
         # La máquina arranca en modo kernel, como una de verdad.
         self.mode = CpuMode.KERNEL
 
@@ -59,7 +76,7 @@ class CentralProcessingUnit:
         return self.memory.read_byte(physical_address)
 
     def write_virtual_byte(self, virtual_address, value):
-        physical_address = self.mmu.translate(virtual_address)
+        physical_address = self.mmu.translate(virtual_address, is_write=True)
         self.memory.write_byte(physical_address, value)
 
     def read_virtual_word(self, virtual_address):
@@ -91,7 +108,7 @@ class CentralProcessingUnit:
         try:
             instruction = self.fetch_and_decode()
         except PageFault as fault:
-            return Trap(TrapKind.PAGE_FAULT, self.program_counter, f"dirección {fault.virtual_address}")
+            return page_fault_trap(self.program_counter, fault)
         except IndexError as error:
             return Trap(TrapKind.PAGE_FAULT, self.program_counter, str(error))
         except ValueError as error:
@@ -110,7 +127,7 @@ class CentralProcessingUnit:
         try:
             self.execute(instruction)
         except PageFault as fault:
-            return Trap(TrapKind.PAGE_FAULT, self.program_counter, f"dirección {fault.virtual_address}")
+            return page_fault_trap(self.program_counter, fault)
         except IndexError as error:
             # Con la MMU apagada, una dirección más allá del final de la RAM.
             # Lo tratamos como un fallo de página: no hay memoria detrás.
@@ -149,6 +166,31 @@ class CentralProcessingUnit:
         elif opcode == Opcode.JNZ:
             if self.registers[a] != 0:
                 next_program_counter = value
+        elif opcode == Opcode.SWAP:
+            # Capítulo 6. Leer y escribir en la misma instrucción: entre las
+            # dos cosas no puede colarse una interrupción del reloj, porque el
+            # reloj solo interrumpe ENTRE instrucciones. Por eso es atómica.
+            old_value = self.read_virtual_word(self.registers[b])
+            self.write_virtual_word(self.registers[b], self.registers[a])
+            self.registers[a] = old_value
+        elif opcode in (Opcode.PUSH, Opcode.CALL):
+            # Primero escribimos y solo después movemos sp: si la escritura
+            # provoca un fallo de página, la CPU queda como estaba y el kernel
+            # puede reintentar la instrucción (capítulos 4 y 5).
+            new_stack_pointer = (self.stack_pointer - 2) & WORD_MASK
+            if opcode == Opcode.PUSH:
+                self.write_virtual_word(new_stack_pointer, self.registers[a])
+            else:
+                self.write_virtual_word(new_stack_pointer, next_program_counter)
+                next_program_counter = value
+            self.stack_pointer = new_stack_pointer
+        elif opcode in (Opcode.POP, Opcode.RET):
+            top = self.read_virtual_word(self.stack_pointer)
+            if opcode == Opcode.POP:
+                self.registers[a] = top
+            else:
+                next_program_counter = top
+            self.stack_pointer = (self.stack_pointer + 2) & WORD_MASK
         elif opcode == Opcode.HALT:
             # En MinimOS el kernel es código Python y nunca ejecuta
             # instrucciones de la máquina, así que HALT solo sirve para

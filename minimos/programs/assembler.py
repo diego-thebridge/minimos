@@ -15,6 +15,8 @@
 #   - Las direcciones de memoria se escriben entre corchetes: [r2].
 #   - Los números pueden ser decimales (42, -1) o hexadecimales (0x2A).
 #   - ".word 42" reserva una palabra de datos (2 bytes) con ese valor.
+#   - '.string "hola\n"' guarda los bytes de un texto seguidos de un byte 0,
+#     que marca dónde acaba (como en C). Entiende \n, \t, \" y \\.
 #
 # El ensamblador da dos pasadas: en la primera solo apunta en qué dirección
 # cae cada etiqueta; en la segunda ya puede traducir los saltos a etiquetas
@@ -47,6 +49,11 @@ OPERAND_FORMATS = {
     Opcode.JNZ: ["register", "value"],
     Opcode.SYSCALL: [],
     Opcode.HALT: [],
+    Opcode.SWAP: ["register", "address"],
+    Opcode.PUSH: ["register"],
+    Opcode.POP: ["register"],
+    Opcode.CALL: ["value"],
+    Opcode.RET: [],
 }
 
 
@@ -66,6 +73,8 @@ def assemble(source):
         if mnemonic == ".WORD":
             value = parse_value(operands[0], labels, line_number)
             program += bytes([(value >> 8) & 0xFF, value & 0xFF])
+        elif mnemonic == ".STRING":
+            program += operands[0]
         else:
             instruction = build_instruction(line_number, mnemonic, operands, labels)
             program += encode_instruction(instruction)
@@ -80,6 +89,11 @@ def parse_statements(source):
     """
     statements = []
     for line_number, raw_line in enumerate(source.splitlines(), start=1):
+        # .string va primero: su texto puede contener ";" o ",".
+        if raw_line.strip().lower().startswith(".string"):
+            text_bytes = parse_string(raw_line.strip()[len(".string"):], line_number)
+            statements.append((line_number, ".STRING", [text_bytes + b"\0"]))
+            continue
         line = raw_line.split(";")[0].strip()
         if not line:
             continue
@@ -107,6 +121,8 @@ def find_label_addresses(statements):
             labels[label] = address
         elif mnemonic == ".WORD":
             address += WORD_SIZE
+        elif mnemonic == ".STRING":
+            address += len(operands[0])
         else:
             address += INSTRUCTION_SIZE
     return labels
@@ -160,3 +176,29 @@ def parse_value(text, labels, line_number):
         raise AssemblyError(line_number, f"ni número ni etiqueta conocida: {text}") from None
     # Los números negativos se guardan en complemento a dos de 16 bits.
     return value & 0xFFFF
+
+
+ESCAPES = {"n": "\n", "t": "\t", '"': '"', "\\": "\\", "0": "\0"}
+
+
+def parse_string(text, line_number):
+    """Convierte '  "hola\\n"  ; comentario' en los bytes de hola + salto de línea."""
+    text = text.strip()
+    if not text.startswith('"'):
+        raise AssemblyError(line_number, ".string necesita un texto entre comillas")
+    characters = []
+    position = 1
+    while position < len(text):
+        character = text[position]
+        if character == '"':
+            return "".join(characters).encode("utf-8")
+        if character == "\\":
+            position += 1
+            escaped = text[position] if position < len(text) else ""
+            if escaped not in ESCAPES:
+                raise AssemblyError(line_number, f"secuencia de escape desconocida: \\{escaped}")
+            characters.append(ESCAPES[escaped])
+        else:
+            characters.append(character)
+        position += 1
+    raise AssemblyError(line_number, "falta la comilla que cierra el texto")

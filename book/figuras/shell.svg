@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
+    </marker>
+  </defs>
+  <rect width="720" height="300" fill="#ffffff"/>
+  <g font-size="13" text-anchor="middle">
+    <rect x="30" y="40" width="150" height="48" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+    <text x="105" y="62" fill="#1e3a8a" font-weight="bold">escribe «$ »</text>
+    <text x="105" y="79" font-size="11" fill="#1e3a8a">write(1, ...)</text>
+    <rect x="230" y="40" width="150" height="48" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+    <text x="305" y="62" fill="#1e3a8a" font-weight="bold">lee una línea</text>
+    <text x="305" y="79" font-size="11" fill="#1e3a8a">read(0, ...)</text>
+    <rect x="430" y="40" width="150" height="48" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+    <text x="505" y="62" fill="#1e3a8a" font-weight="bold">fork()</text>
+    <text x="505" y="79" font-size="11" fill="#1e3a8a">ahora son dos</text>
+    <rect x="430" y="170" width="150" height="48" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="505" y="192" fill="#4c1d95" font-weight="bold">hijo: exec(línea)</text>
+    <text x="505" y="209" font-size="11" fill="#4c1d95">en «cat», «ls»...</text>
+    <rect x="230" y="170" width="150" height="48" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+    <text x="305" y="192" fill="#1e3a8a" font-weight="bold">padre: wait()</text>
+    <text x="305" y="209" font-size="11" fill="#1e3a8a">duerme hasta que acabe</text>
+    <rect x="600" y="170" width="100" height="48" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="650" y="192" fill="#4c1d95" font-weight="bold">exit()</text>
+    <text x="650" y="209" font-size="11" fill="#4c1d95">despierta al padre</text>
+  </g>
+  <g stroke="#374151" stroke-width="2" fill="none">
+    <path d="M180,64 L226,64" marker-end="url(#f)"/>
+    <path d="M380,64 L426,64" marker-end="url(#f)"/>
+    <path d="M505,88 L505,166" marker-end="url(#f)"/>
+    <path d="M470,88 C440,130 380,140 330,166" marker-end="url(#f)"/>
+    <path d="M580,194 L596,194" marker-end="url(#f)"/>
+    <path d="M230,194 C120,194 105,150 105,92" marker-end="url(#f)"/>
+  </g>
+  <path d="M650,218 C650,260 330,260 310,222" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#f)"/>
+  <text x="480" y="270" font-size="11" fill="#065f46" text-anchor="middle">el wait del padre recoge al hijo</text>
+  <text x="400" y="122" font-size="11" fill="#374151">padre</text>
+  <text x="512" y="130" font-size="11" fill="#374151">hijo</text>
+  <text x="30" y="292" font-size="12" fill="#6b7280">Si la línea está vacía, vuelve a escribir «$ ». Si no quedan líneas, la shell termina con exit(0).</text>
+</svg>

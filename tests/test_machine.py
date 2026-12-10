@@ -1,6 +1,6 @@
 import pytest
 
-from minimos.machine import CpuMode, Machine, TrapKind
+from minimos.machine import CpuMode, Machine, PageTableEntry, TrapKind
 from minimos.programs.assembler import assemble
 from minimos.programs.sum_numbers import RESULT_ADDRESS, make_sum_numbers_source
 
@@ -53,7 +53,7 @@ def test_mmu_translates_virtual_pages_to_physical_frames():
     # El programa está físicamente en el marco 3, pero el proceso lo ve en 0.
     machine.write_physical(3 * page_size, assemble("LOADI r1, 7\nHALT"))
     page_table = [None] * machine.virtual_page_count
-    page_table[0] = 3
+    page_table[0] = PageTableEntry(3)
     machine.set_page_table(page_table)
     machine.set_trap_handler(lambda trap: machine.halt())
     machine.return_to_user()
