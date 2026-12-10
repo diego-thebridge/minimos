@@ -271,3 +271,7 @@ consola). Las llamadas están en
   escribe la llamada `unlink`.
 - **Rómpelo** · [Olvidarse de apuntar el bloque](../exercises/cap07_rompelo_mapa/enunciado.md):
   quita la línea que marca el bloque en el mapa de bits y predice qué enseña `cat`.
+
+---
+
+[← Anterior](06-concurrencia.md) · [Índice](README.md) · [Siguiente →](08-shell.md)

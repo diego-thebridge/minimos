@@ -215,3 +215,7 @@ huérfanos, y así recoge a sus zombis.
   enseña a la shell a reconocer `exit`, comparando la línea palabra a palabra.
 - **Rómpelo** · [Una shell que no espera](../exercises/cap08_rompelo_wait/enunciado.md):
   quita el `wait` y predice cuántas órdenes llegan a ejecutarse.
+
+---
+
+[← Anterior](07-ficheros.md) · [Índice](README.md) · [Siguiente →](apendice-a-instrucciones.md)

@@ -290,3 +290,7 @@ fila de la tabla de páginas. xv6 no los usa, porque no los necesita.
 - **Rómpelo** · [Olvidarse de la marca "escrita"](../exercises/cap05_rompelo_sucia/enunciado.md):
   haz que el kernel no vuelva a escribir las páginas que ya tienen copia y
   predice qué imprime un contador.
+
+---
+
+[← Anterior](04-paginacion.md) · [Índice](README.md) · [Siguiente →](06-concurrencia.md)

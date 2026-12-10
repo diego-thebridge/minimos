@@ -1,0 +1,11 @@
+{
+  "name": "MinimOS + xv6",
+  "build": { "dockerfile": "Dockerfile" },
+  "postCreateCommand": "bash tools/xv6/descargar.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python"],
+      "settings": { "python.defaultInterpreterPath": "/usr/bin/python3" }
+    }
+  }
+}

@@ -362,3 +362,7 @@ tabla.
   acepta cantidades negativas y devuelve las páginas que sobran.
 - **Rómpelo** · [Un fork que comparte en vez de copiar](../exercises/cap04_rompelo_compartir/enunciado.md):
   haz que el hijo use los marcos del padre y predice qué se rompe.
+
+---
+
+[← Anterior](03-llamadas-al-sistema.md) · [Índice](README.md) · [Siguiente →](05-memoria-virtual.md)

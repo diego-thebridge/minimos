@@ -116,3 +116,7 @@ en `r0`; 65535 (−1 en 16 bits) significa error. La tabla está en
 | 14 | `close` | `r1`: descriptor | 0 | 7 |
 | 15 | `mkdir` | `r1`: ruta | 0 | 7 |
 | 16 | `unlink` | `r1`: ruta | 0 (ejercicio del capítulo 7) | 7 |
+
+---
+
+[← Anterior](08-shell.md) · [Índice](README.md) · [Siguiente →](apendice-b-xv6.md)

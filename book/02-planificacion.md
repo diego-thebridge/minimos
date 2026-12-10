@@ -246,3 +246,7 @@ capítulo: el reloj interrumpe y el kernel decide quién sigue.
 - **Rómpelo** · [Una pila en vez de una cola](../exercises/cap02_rompelo_pila/enunciado.md):
   cambia la cola por una pila y observa cómo deja de servir de nada que el
   reloj interrumpa.
+
+---
+
+[← Anterior](01-procesos.md) · [Índice](README.md) · [Siguiente →](03-llamadas-al-sistema.md)
