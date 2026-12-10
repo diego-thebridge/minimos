@@ -74,7 +74,7 @@ carrera de antes, ahora en el propio cerrojo. Lo comprobarás en el ejercicio
 
 Para hacer un cerrojo de verdad hace falta ayuda del hardware: una
 instrucción que mire y escriba **de una sola vez**. En este capítulo
-añadimos a la CPU una instrucción más, la decimocuarta: `SWAP`.
+añadimos a la CPU una instrucción más: `SWAP`.
 
 ```
         SWAP r0, [r3]          ; intercambia r0 con la palabra de memoria en r3

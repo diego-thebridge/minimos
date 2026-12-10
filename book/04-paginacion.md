@@ -3,7 +3,8 @@
 > **Demo:** `python -m minimos run 4`
 > **Código de este capítulo:** [`minimos/machine/mmu.py`](../minimos/machine/mmu.py),
 > [`minimos/kernel/loader.py`](../minimos/kernel/loader.py)
-> y [`minimos/kernel/syscalls_memory.py`](../minimos/kernel/syscalls_memory.py)
+> , [`minimos/kernel/syscalls_memory.py`](../minimos/kernel/syscalls_memory.py)
+> y [`minimos/kernel/stack.py`](../minimos/kernel/stack.py)
 > **Lectura complementaria:** OSTEP, capítulos 13 ("Address Spaces"), 18 ("Paging: Introduction") y 19 ("TLBs").
 
 ## La idea
@@ -83,9 +84,58 @@ a la tabla, con permiso de escritura:
 
 ![sbrk(300): el break sube de 0x8100 a 0x822C y aparecen las páginas 129 y 130](figuras/sbrk.svg)
 
-Si no quedan marcos, o el break se pasaría de 0xF000, `sbrk` devuelve −1 y
-no cambia nada. Así funciona por debajo `malloc` en C: cuando se le acaba la
-memoria que ya tenía, pide más al kernel con `sbrk`.
+Si no quedan marcos, o el break se pasaría de 0xEC00, donde empieza la
+pila, `sbrk` devuelve −1 y no cambia nada. Así funciona por debajo `malloc`
+en C: cuando se le acaba la memoria que ya tenía, pide más al kernel con
+`sbrk`.
+
+### La pila
+
+Hasta ahora, un programa que quería guardar un valor un rato tenía que
+elegir una dirección fija de la página de datos. Eso no sirve para
+**subrutinas**: trozos de código que se llaman desde varios sitios, o
+incluso desde sí mismos. Cada llamada necesita su propio sitio para guardar
+cosas, y la llamada de dentro no puede pisar el de la de fuera.
+
+La solución de todas las CPU es la **pila**: una zona de memoria donde se
+apilan valores y se sacan en orden inverso, el último en entrar es el
+primero en salir. Nuestra CPU tiene para ella un registro aparte, el
+**puntero de pila** (`sp`), y cuatro instrucciones:
+
+| Instrucción | Qué hace |
+|---|---|
+| `PUSH r1` | resta 2 a `sp` y guarda r1 en esa dirección |
+| `POP r1` | lee en r1 la palabra a la que apunta `sp` y le suma 2 |
+| `CALL destino` | hace `PUSH` de la dirección de la instrucción siguiente y salta a `destino` |
+| `RET` | hace `POP` de esa dirección y salta allí |
+
+La pila crece **hacia abajo**. En MinimOS vive en lo alto del espacio de
+direcciones: un proceso nuevo empieza con `sp = 0xF000` y la pila vacía, y
+puede crecer hasta 0xEC00, cuatro páginas. Por debajo está el montón de
+`sbrk`; por encima, la página compartida del capítulo 6. El mapa completo
+de un proceso queda así:
+
+```
+  0x0000  código (solo lectura)
+  0x8000  página de datos: argumentos y variables
+  0x8100  montón: lo que se pide con sbrk, crece hacia arriba
+  0xEC00  pila: crece hacia abajo desde 0xF000
+  0xF000  página compartida (capítulo 6)
+```
+
+Lo interesante es **cuándo** recibe la pila sus páginas. El kernel no se las
+da al crear el proceso, porque muchos programas no la usan. Cuando un
+programa hace su primer `PUSH`, escribe en 0xEFFE, la MMU no encuentra la
+página y salta un fallo de página. El kernel mira la dirección: cae en la
+zona de la pila, así que reserva un marco a ceros, lo pone en la tabla y
+deja que la CPU **repita** la instrucción, que esta vez funciona. El
+programa ni se entera. Si la pila sigue creciendo y pasa a la página de
+abajo, ocurre lo mismo. Si intenta bajar de 0xEC00, el fallo es de verdad:
+es un **desbordamiento de pila** y el proceso muere.
+
+Para que repetir la instrucción sea seguro, `PUSH` y `CALL` primero escriben
+y solo después mueven `sp`. Si la escritura falla, la CPU queda exactamente
+como estaba.
 
 ## Recorrido por el código
 
@@ -132,6 +182,21 @@ todo, o nada.
 
 El break de cada proceso vive en `process.break_address`. `fork` lo copia al
 hijo y `exec` lo devuelve a 0x8100, porque tira la memoria vieja.
+
+### La pila
+
+Las cuatro instrucciones están en `CentralProcessingUnit.execute`, en
+[`minimos/machine/cpu.py`](../minimos/machine/cpu.py). El `sp` forma parte de
+`CpuContext`, junto a los registros y el pc: el kernel lo guarda y lo
+restaura en cada cambio de contexto, y `fork` se lo copia al hijo igual que
+copia las páginas de la pila.
+
+[`minimos/kernel/stack.py`](../minimos/kernel/stack.py) tiene `grow_stack`,
+que el kernel llama ante un fallo de página (en `Kernel.handle_trap`). Solo
+lo resuelve si la dirección está entre `STACK_LIMIT` y `STACK_TOP` (en
+[`minimos/kernel/loader.py`](../minimos/kernel/loader.py)) y la página
+todavía no existe. `spawn` y `exec` ponen el `sp` en `STACK_TOP`: la pila
+empieza vacía.
 
 ### El kernel también respeta los permisos
 
@@ -193,6 +258,33 @@ Prueba a cambiar `VANDAL_SOURCE` para que escriba en 0x8100 en vez de en 0.
 Esa página no la ha pedido con `sbrk`, así que también es un fallo de página,
 pero esta vez porque "la página no existe".
 
+La última parte de la demo es la pila. Un programa calcula
+`suma(n) = n + suma(n − 1)` de forma recursiva
+([`minimos/programs/recursion.py`](../minimos/programs/recursion.py)). Cada
+nivel deja 4 bytes en la pila: la dirección de vuelta del `CALL` y su propio
+`n`, que guarda con `PUSH` porque la llamada de dentro usa el mismo registro.
+
+```
+  suma(100):
+    [   2] la pila llega a la página 239 (0xEF00): el kernel le da el marco 2
+    [ 259] la pila llega a la página 238 (0xEE00): el kernel le da el marco 3
+    [ 713] termina con código 0
+    imprimió: [5050]
+
+  suma(300):
+    [   2] la pila llega a la página 239 (0xEF00): el kernel le da el marco 2
+    [ 259] la pila llega a la página 238 (0xEE00): el kernel le da el marco 3
+    [ 516] la pila llega a la página 237 (0xED00): el kernel le da el marco 4
+    [ 773] la pila llega a la página 236 (0xEC00): el kernel le da el marco 5
+    [1030] termina con código -1 — fallo de página en pc=52 dirección 60414: la página no existe
+    imprimió: []
+```
+
+Con n = 100 la pila usa 404 bytes y el kernel le da dos páginas, una cuando
+hace falta cada una. Con n = 300 necesitaría 1204 bytes y solo caben 1024:
+la escritura en 60414 (0xEBFE) cae fuera de la zona de la pila y el proceso
+muere por desbordamiento.
+
 ## En un SO real…
 
 En xv6 las páginas son de 4096 bytes (`PGSIZE` en
@@ -243,7 +335,20 @@ vez una de esas páginas, salta un fallo de página; `usertrap()`, en
 `kernel/trap.c`, ve que la dirección está por debajo de `p->sz` y llama a
 `vmfault()`, que reserva el marco en ese momento y deja que el programa
 siga. Un fallo de página no siempre es un error: a veces es la señal para
-que el kernel haga su trabajo. En el capítulo 5 usaremos esa misma idea.
+que el kernel haga su trabajo. Es la misma idea de nuestra pila, y en el
+capítulo 5 la llevaremos más lejos.
+
+La pila de xv6 es más sencilla que la nuestra. `exec()` reserva una página
+de pila fija (`USERSTACK`, en
+[`kernel/param.h`](https://github.com/mit-pdos/xv6-riscv/blob/riscv/kernel/param.h))
+justo encima del programa, y debajo deja una **página de guarda**: la
+reserva con `uvmalloc()` y luego le quita el permiso de usuario con
+`uvmclear()`. Si la pila se desborda, cae en la guarda, salta un fallo de
+página y el proceso muere. Linux, en cambio, hace crecer la pila sola, como
+MinimOS. En RISC-V el puntero de pila es un registro más, `sp` (el `x2`), y
+la instrucción de llamada no usa la pila: deja la dirección de vuelta en el
+registro `ra`, y es la función llamada la que la guarda en la pila si va a
+llamar a otras.
 
 Las CPU reales no recorren la tabla en cada acceso, porque sería muy lento:
 guardan las traducciones recientes en una pequeña memoria, la **TLB**. Cuando

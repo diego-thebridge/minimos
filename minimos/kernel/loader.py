@@ -16,6 +16,11 @@
 #             0x8000-0x807F  texto de los argumentos que le pasa exec
 #             0x8080-0x80FF  variables del programa
 #   0x8100  más datos, si el programa los pide con sbrk (capítulo 4)
+#   ...
+#   0xEC00  la pila: crece hacia abajo desde 0xF000 y no puede pasar de
+#           0xEC00 (4 páginas). Sus páginas se reservan al usarlas
+#           (capítulo 4, sección "La pila": minimos/kernel/stack.py)
+#   0xF000  la página compartida, si el proceso la pide (capítulo 6)
 #
 # Desde el capítulo 4, las páginas de código son de SOLO LECTURA: un programa
 # que intenta escribir en su propio código provoca un fallo de página.
@@ -26,6 +31,8 @@ DATA_START = 0x8000
 ARGUMENTS_ADDRESS = DATA_START
 VARIABLES_ADDRESS = 0x8080
 HEAP_START = 0x8100  # Donde empieza lo que se pide con sbrk.
+STACK_TOP = 0xF000    # El sp de un proceso nuevo: la pila empieza justo debajo.
+STACK_LIMIT = 0xEC00  # La pila no puede crecer por debajo de aquí.
 MAX_ARGUMENT_LENGTH = VARIABLES_ADDRESS - ARGUMENTS_ADDRESS - 1  # deja sitio al byte 0
 
 

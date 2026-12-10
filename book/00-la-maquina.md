@@ -104,7 +104,8 @@ Su vida entera es este bucle:
 
 ![El ciclo de la CPU: leer, entender, hacer](figuras/ciclo-cpu.svg)
 
-Nuestra CPU entiende 13 instrucciones (en el capítulo 6 llegará una más).
+Nuestra CPU entiende 13 instrucciones (en los capítulos 4 y 6 llegarán cinco
+más).
 Para seguir el libro basta con
 reconocerlas al verlas; si quieres la lista completa y cómo se escribe un
 programa, está en el [apéndice A](apendice-a-instrucciones.md).

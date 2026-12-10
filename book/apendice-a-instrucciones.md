@@ -7,8 +7,8 @@
 
 ## El juego de instrucciones
 
-Nuestra CPU entiende 14 instrucciones (la última, `SWAP`, llega en el
-capítulo 6), definidas en la clase `Opcode` de
+Nuestra CPU entiende 18 instrucciones (las cuatro de la pila llegan en el
+capítulo 4 y `SWAP` en el capítulo 6), definidas en la clase `Opcode` de
 [`minimos/machine/instructions.py`](../minimos/machine/instructions.py).
 
 | Instrucción | Qué hace |
@@ -25,12 +25,18 @@ capítulo 6), definidas en la clase `Opcode` de
 | `HALT` | apaga la CPU (prohibida en modo usuario) |
 | `NOP` | no hace nada |
 | `SWAP r1, [r2]` | intercambia r1 con la memoria en la dirección r2, de una vez (capítulo 6) |
+| `PUSH r1` / `POP r1` | guarda r1 en la pila / saca lo último de la pila a r1 (capítulo 4) |
+| `CALL destino` / `RET` | llama a una subrutina / vuelve de ella (capítulo 4) |
 
 Hay cuatro registros, `r0` a `r3`, de 16 bits cada uno: guardan números del 0
 al 65535. Si una suma se pasa, da la vuelta (65535 + 1 = 0). Por eso
 `ADDI r1, -1` funciona: −1 se guarda como 65535, y sumar 65535 es lo mismo
 que restar 1. Las palabras de memoria que leen `LOAD` y `STORE` también
 tienen 16 bits, es decir, 2 bytes.
+
+Además está el **puntero de pila** (`sp`), que no es uno de los cuatro
+registros: solo lo mueven `PUSH`, `POP`, `CALL` y `RET`. Un proceso empieza
+con `sp = 0xF000` y la pila vacía; cada `PUSH` o `CALL` le resta 2.
 
 ## Cómo se guarda una instrucción
 

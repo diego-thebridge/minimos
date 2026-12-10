@@ -50,6 +50,10 @@ OPERAND_FORMATS = {
     Opcode.SYSCALL: [],
     Opcode.HALT: [],
     Opcode.SWAP: ["register", "address"],
+    Opcode.PUSH: ["register"],
+    Opcode.POP: ["register"],
+    Opcode.CALL: ["value"],
+    Opcode.RET: [],
 }
 
 

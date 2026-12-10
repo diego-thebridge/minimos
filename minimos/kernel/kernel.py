@@ -18,12 +18,13 @@ from .console import Console
 from .files import ConsoleFile, close_all, install
 from .context_switch import restore_context, save_context
 from .frame_allocator import FrameAllocator
-from .loader import load_program
+from .loader import STACK_TOP, load_program
 from .paging import evict_one_page, handle_page_fault, record_page_usage
 from .process import ProcessState, ProcessTable
 from .replacement import FifoPolicy
 from .scheduler import RoundRobinScheduler
 from .shared_memory import release_shared_page_if_unused
+from .stack import grow_stack
 from .syscalls import SYSCALL_TABLE, handle_system_call
 
 DEFAULT_QUANTUM = 10
@@ -77,8 +78,10 @@ class Kernel:
         install(process, self.console_file)  # descriptor 0: entrada estándar
         install(process, self.console_file)  # descriptor 1: salida estándar
         # Un proceso nuevo empieza con todos los registros a 0 y el pc en 0,
-        # que es donde el cargador ha puesto la primera instrucción.
+        # que es donde el cargador ha puesto la primera instrucción. La pila
+        # está vacía: sp apunta justo encima de ella (capítulo 4).
         process.saved_context.program_counter = 0
+        process.saved_context.stack_pointer = STACK_TOP
         process.state = ProcessState.RUNNABLE
         self.scheduler.add_ready_process(process)
         self._record("spawn", pid=process.pid, name=name)
@@ -118,6 +121,10 @@ class Kernel:
             self.yield_cpu(process)
         elif trap.kind == TrapKind.SYSTEM_CALL:
             handle_system_call(self, process)
+        elif trap.kind == TrapKind.PAGE_FAULT and grow_stack(self, process, trap.fault_address):
+            # Capítulo 4: la pila necesitaba una página más y ya la tiene.
+            # El pc sigue en la instrucción que falló: el proceso la repite.
+            pass
         elif (trap.kind == TrapKind.PAGE_FAULT and self.swap is not None
               and handle_page_fault(self, process, trap.fault_address)):
             # Capítulo 5: la página estaba en el disco y ya está en la RAM.

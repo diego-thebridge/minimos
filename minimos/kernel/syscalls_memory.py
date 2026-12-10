@@ -12,8 +12,10 @@
 
 from minimos.machine import PageTableEntry
 
+from .loader import STACK_LIMIT
+
 ERROR = 0xFFFF
-HEAP_LIMIT = 0xF000  # El break no puede pasar de aquí.
+HEAP_LIMIT = STACK_LIMIT  # El break no puede pasar de aquí: empieza la pila.
 
 
 def sys_sbrk(kernel, process, increment, _unused_1, _unused_2):

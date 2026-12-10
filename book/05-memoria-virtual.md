@@ -43,8 +43,8 @@ La página sigue siendo del proceso. Solo ha cambiado de sitio.
 La MMU mira la fila, ve que no está presente y no puede traducir: provoca un
 **fallo de página**, la misma trampa del capítulo 4.
 
-Pero esta vez el kernel no mata al proceso. Mira la fila, ve que la página
-existe y está en el disco, y la trae: busca un marco (echando a otra víctima
+Igual que con la pila del capítulo 4, el kernel no mata al proceso. Mira la
+fila, ve que la página existe y está en el disco, y la trae: busca un marco (echando a otra víctima
 si hace falta), copia el hueco al marco y vuelve a marcar la fila como
 presente. Luego devuelve el control al proceso **sin mover su pc**, así que
 la instrucción que falló se ejecuta otra vez, y ahora funciona.

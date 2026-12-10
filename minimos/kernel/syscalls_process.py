@@ -9,7 +9,7 @@
 from minimos.machine import INSTRUCTION_SIZE, CpuContext, PageTableEntry
 
 from .files import share_all
-from .loader import ARGUMENTS_ADDRESS, HEAP_START, MAX_ARGUMENT_LENGTH, load_program
+from .loader import ARGUMENTS_ADDRESS, HEAP_START, MAX_ARGUMENT_LENGTH, STACK_TOP, load_program
 from .paging import make_resident, read_page_content
 from .process import ProcessState
 from .user_memory import BadUserAddress, copy_string_from_user, copy_to_user
@@ -146,7 +146,7 @@ def sys_exec(kernel, process, line_address, _unused_1, _unused_2):
     copy_to_user(kernel.machine, process, ARGUMENTS_ADDRESS, argument + b"\0")
 
     registers = [0, ARGUMENTS_ADDRESS, len(argument), 0]
-    process.saved_context = CpuContext(registers, 0)
+    process.saved_context = CpuContext(registers, 0, STACK_TOP)  # pila vacía
     process.break_address = HEAP_START
     process.name = name
     kernel.record_event("exec", pid=process.pid, name=name)
