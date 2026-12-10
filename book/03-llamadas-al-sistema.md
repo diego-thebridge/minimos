@@ -305,3 +305,7 @@ sí mismo.
   añade `getppid()`, que devuelve el pid del padre.
 - **Rómpelo** · [Un fork que no distingue](../exercises/cap03_rompelo_fork/enunciado.md):
   quita el 0 que recibe el hijo y predice qué pasa.
+
+---
+
+[← Anterior](02-planificacion.md) · [Índice](README.md) · [Siguiente →](04-paginacion.md)

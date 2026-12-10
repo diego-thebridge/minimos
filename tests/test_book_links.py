@@ -1,5 +1,6 @@
 # Comprueba que los enlaces relativos del libro y de los enunciados apuntan
-# a ficheros que existen. (Los enlaces a xv6 se revisan a mano: ver el brief.)
+# a ficheros que existen. Los enlaces a xv6 y a internet los revisan
+# tools/xv6/comprobar_codigo.py y tools/comprobar_enlaces.py (apéndice B).
 
 import re
 from pathlib import Path

@@ -328,3 +328,7 @@ xv6 dos veces, las interrupciones caerán en instrucciones distintas.
 - **Rómpelo** · [Provoca las trampas](../exercises/cap00_rompelo_trampas/enunciado.md):
   escribe programas que hagan saltar a propósito una llamada al sistema, una
   instrucción ilegal por ejecutar datos y un fallo de página.
+
+---
+
+[Índice](README.md) · [Siguiente →](01-procesos.md)

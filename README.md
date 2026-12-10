@@ -27,6 +27,8 @@ python -m pytest              # tests del proyecto
 
 ## El libro
 
+Empieza por el [índice del libro](book/README.md), que hace de portada.
+
 | # | Capítulo | Estado |
 |---|----------|--------|
 | 0 | [Qué es un sistema operativo (y la máquina sobre la que corre)](book/00-la-maquina.md) | Escrito |
@@ -39,6 +41,7 @@ python -m pytest              # tests del proyecto
 | 7 | [Sistema de ficheros](book/07-ficheros.md) | Escrito |
 | 8 | [La shell: todo junto](book/08-shell.md) | Escrito |
 | A | [Apéndice: las instrucciones de la máquina](book/apendice-a-instrucciones.md) | Escrito |
+| B | [Apéndice: la capa real, arrancar xv6](book/apendice-b-xv6.md) | Escrito |
 
 Cada capítulo tiene ejercicios en [`exercises/`](exercises/README.md).
 
@@ -54,6 +57,8 @@ minimos/
 book/          # El libro, un fichero por capítulo
 exercises/     # Ejercicios con tests que dicen si están resueltos
 tests/
+tools/         # Comprobar enlaces y lo que el libro dice de xv6 (apéndice B)
+.devcontainer/ # Entorno con QEMU y la toolchain de RISC-V para arrancar xv6
 ```
 
 **Regla de oro:** `kernel/` solo toca el hardware a través de la API pública

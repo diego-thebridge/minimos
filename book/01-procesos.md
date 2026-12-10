@@ -237,3 +237,7 @@ Compáralo con lo que haces en el ejercicio "cámbialo".
 - **Rómpelo** · [Un cambio de contexto a medias](../exercises/cap01_rompelo_contexto/enunciado.md):
   haz que el kernel olvide restaurar los registros y descubre qué le pasa a
   cada proceso.
+
+---
+
+[← Anterior](00-la-maquina.md) · [Índice](README.md) · [Siguiente →](02-planificacion.md)

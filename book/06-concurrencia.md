@@ -238,3 +238,7 @@ cogido se le pide al kernel que duerma al hilo, con la llamada `futex`.
   escribe las llamadas `lock_acquire` y `lock_release` con `sleep` y `wakeup`.
 - **Rómpelo** · [Un cerrojo sin SWAP](../exercises/cap06_rompelo_cerrojo/enunciado.md):
   haz el cerrojo con `LOAD` y `STORE` y cuenta las semillas con las que falla.
+
+---
+
+[← Anterior](05-memoria-virtual.md) · [Índice](README.md) · [Siguiente →](07-ficheros.md)
